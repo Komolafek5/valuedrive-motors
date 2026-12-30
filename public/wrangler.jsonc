@@ -1,1 +1,27 @@
 
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "valuedrive-motors",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "valuedrive-motors",
+      "database_id": "04fca4ac-79cd-40e2-8f15-9a06a86d2891"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "valuedrive-motors-images"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
