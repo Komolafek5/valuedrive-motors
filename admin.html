@@ -6,96 +6,115 @@
 <meta name="theme-color" content="#111315">
 <title>ValueDrive Motors | Admin Dashboard</title>
 <style>
-:root{--bg:#101214;--panel:#1b1f22;--panel2:#23282c;--line:rgba(255,255,255,.12);--white:#f5f6f7;--muted:#9aa2aa;--silver:#dce1e5;--good:#9ac9ad;--warn:#e5c78b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{background:#090b0c;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column}.brand{font-weight:900;letter-spacing:.09em;font-size:1rem;padding:4px 10px 28px}.brand small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.2em;margin-top:4px}.nav-label{color:#69727a;font-size:.68rem;letter-spacing:.16em;font-weight:800;padding:14px 10px 8px}.nav button{width:100%;text-align:left;border:0;background:transparent;color:#b9c0c6;padding:12px 11px;border-radius:9px;margin:2px 0}.nav button.active,.nav button:hover{background:#252a2f;color:#fff}.side-foot{margin-top:auto;color:#77818a;font-size:.75rem;padding:18px 10px}.main{min-width:0}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:15px}.top h1{font-size:1.08rem;margin:0}.top span{color:var(--muted);font-size:.82rem}.content{padding:28px 30px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.heading h2{font-size:1.8rem;letter-spacing:-.04em;margin:0 0 5px}.heading p{color:var(--muted);margin:0;font-size:.88rem}.btn{background:#e5e9ec;color:#111518;border:1px solid #e5e9ec;border-radius:9px;padding:11px 15px;font-weight:800}.btn:hover{background:#fff}.btn.outline{background:transparent;color:#f5f6f7;border-color:#596169}.btn.danger{background:#432528;border-color:#754047;color:#ffdce0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}.metric span{display:block;color:var(--muted);font-size:.8rem}.metric strong{display:block;font-size:1.8rem;margin-top:7px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:18px}.panel h3{margin:0 0 14px;font-size:1rem}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);font-size:.84rem}th{color:#8f99a2;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}td{color:#d8dde1}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#30363b;color:#dfe4e8;font-size:.72rem}.pill.green{background:#20392c;color:#a9d9b9}.pill.amber{background:#3b3322;color:#e5c78b}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select{max-width:240px}.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.78rem;color:#b6bec5;font-weight:700}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;background:#101315;border:1px solid #3a4249;color:#f5f6f7;padding:11px 12px;border-radius:8px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#cbd2d8}.field textarea{min-height:90px;resize:vertical}.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.photo-preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.photo-preview img{width:95px;height:72px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.notice{border-left:3px solid #cbd2d8;background:#24292d;padding:13px 15px;color:#b7c0c7;font-size:.82rem;margin-bottom:18px}.empty{text-align:center;padding:32px;color:var(--muted);border:1px dashed #515a62;border-radius:10px}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:30;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:#1b1f22;border:1px solid #596169;border-radius:15px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h2{margin:0}.close{background:transparent;color:white;border:1px solid var(--line);border-radius:7px;padding:7px 10px}.mobile-menu{display:none}.small{font-size:.76rem}.stat-note{color:var(--muted);font-size:.78rem;margin-top:12px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;padding:12px;display:block;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:8px 8px 12px}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.side-foot{display:none}.nav button{white-space:nowrap;width:auto}.top{height:62px;padding:0 17px}.content{padding:20px 16px}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.heading{display:block}.heading .btn{margin-top:14px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.cards{gap:9px}.metric{padding:13px}.metric strong{font-size:1.4rem}}
+:root{--bg:#f3f4f5;--panel:#fff;--ink:#17191c;--muted:#6b7178;--line:#e2e5e8;--dark:#111315;--silver:#c7cbd0;--accent:#aeb5bd;--green:#18794e;--red:#bd3434;--amber:#a66a08;--radius:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--dark);color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:20px;font-weight:800;letter-spacing:.4px}.brand span{color:#aeb5bd}.topbar small{display:block;color:#aeb5bd;font-size:12px;font-weight:400}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 65px)}aside{background:#1b1e21;color:white;padding:22px 14px}.side-label{color:#9299a1;font-size:11px;text-transform:uppercase;letter-spacing:1.3px;padding:8px 12px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:transparent;color:#d5d8dc;text-align:left;padding:12px;border-radius:9px}.nav button.active,.nav button:hover{background:#34393e;color:#fff}.nav button span{display:inline-block;width:25px}.side-note{margin:25px 10px 0;color:#9da3aa;font-size:12px}main{padding:26px;min-width:0;max-width:1500px;width:100%;margin:auto}.page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.page-head h1{margin:0;font-size:26px}.page-head p{margin:4px 0 0;color:var(--muted)}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:700}.btn.primary{background:var(--dark);border-color:var(--dark);color:white}.btn.danger{color:var(--red);border-color:#efcccc}.btn.small{padding:7px 10px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.stat .label{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:28px;margin-top:5px}.panel{margin-top:18px}.panel h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:15px}.toolbar input,.toolbar select{max-width:260px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;padding:10px 11px;border:1px solid #d7dbe0;border-radius:8px;background:white;color:var(--ink)}.field textarea{min-height:95px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.span2{grid-column:1/-1}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}th{color:var(--muted);font-weight:700;background:#fafafa}.vehicle-thumb{width:65px;height:48px;object-fit:cover;border-radius:7px;background:#e8eaed}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#eceff1}.pill.available{background:#e6f4ec;color:#17663f}.pill.reserved{background:#fff2d8;color:#895b09}.pill.sold{background:#fbe8e8;color:#a32e2e}.pill.draft{background:#eceff1;color:#59616a}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{padding:30px;text-align:center;color:var(--muted)}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:9px;background:#eef2f5;color:#454d55;margin:0 0 15px;font-size:13px}.photo-preview{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}.photo-preview img{width:92px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:15px;padding:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{margin:0}.close{border:0;background:#edf0f2;border-radius:8px;padding:7px 11px}.footer-note{font-size:12px;color:var(--muted);margin-top:20px}.mobile-menu{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:190px 1fr}main{padding:18px}}
+@media(max-width:650px){.layout{display:block}aside{padding:10px;overflow:auto}.nav{flex-direction:row;min-width:max-content}.side-label,.side-note{display:none}.nav button{font-size:12px;padding:9px}.topbar{padding:13px 15px}.topbar .top-actions{font-size:12px}main{padding:16px}.page-head{align-items:flex-start}.page-head h1{font-size:22px}.grid{gap:10px}.stat{padding:13px}.stat strong{font-size:23px}.form-grid{grid-template-columns:1fr}.span2{grid-column:auto}}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="brand">VALUEDRIVE <span>MOTORS</span><small>Administration dashboard</small></div>
+  <div class="top-actions">Quality Cars. Affordable Prices.</div>
+</header>
 <div class="layout">
-<aside class="sidebar">
- <div class="brand">VALUEDRIVE MOTORS<small>ADMINISTRATION</small></div>
- <div class="nav-label">WORKSPACE</div>
- <nav class="nav">
-  <button class="active" data-page="overview">▦ Overview</button>
-  <button data-page="vehicles">▣ Manage Vehicles</button>
-  <button data-page="add">＋ Add Vehicle</button>
-  <button data-page="applications">▤ Customer Applications</button>
-  <button data-page="messages">✉ Customer Messages</button>
- </nav>
- <div class="side-foot">ValueDrive Motors · Admin prototype<br>Backend connection pending</div>
+<aside>
+  <div class="side-label">Main menu</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview"><span>▦</span>Overview</button>
+    <button data-page="vehicles"><span>🚘</span>Manage Vehicles</button>
+    <button data-page="add"><span>＋</span>Add Vehicle</button>
+    <button data-page="applications"><span>▤</span>Applications</button>
+    <button data-page="messages"><span>✉</span>Messages</button>
+    <button data-page="settings"><span>⚙</span>Settings</button>
+  </nav>
+  <p class="side-note">Private administration area.<br>Do not share this page publicly.</p>
 </aside>
-<main class="main">
- <div class="top"><h1 id="topTitle">Dashboard Overview</h1><span>INTERNATIONAL VEHICLE MARKETPLACE</span></div>
- <div class="content">
-  <section class="page active" id="page-overview">
-   <div class="heading"><div><h2>Good day, Admin.</h2><p>Here's a quick view of your vehicle catalogue.</p></div><button class="btn" onclick="showPage('add')">＋ Add vehicle</button></div>
-   <div class="notice"><strong>Prototype notice:</strong> This dashboard currently stores demo entries in this browser only. It is not secured by server-side admin login and is not connected to a live database, customer applications or image storage. Do not enter real customer information yet.</div>
-   <div class="cards"><div class="metric"><span>Total vehicles</span><strong id="metricTotal">0</strong></div><div class="metric"><span>Available</span><strong id="metricAvailable">0</strong></div><div class="metric"><span>Reserved</span><strong id="metricReserved">0</strong></div><div class="metric"><span>Sold</span><strong id="metricSold">0</strong></div></div>
-   <div class="panel"><h3>Recently added vehicles</h3><div id="recentVehicles" class="empty">No vehicles have been added in this browser yet.</div></div>
-  </section>
-  <section class="page" id="page-vehicles">
-   <div class="heading"><div><h2>Manage Vehicles</h2><p>Add, review and update catalogue entries.</p></div><button class="btn" onclick="showPage('add')">＋ Add vehicle</button></div>
-   <div class="panel"><div class="toolbar"><input id="vehicleSearch" placeholder="Search make, model or stock ID" oninput="renderTable()"><select id="vehicleStatus" onchange="renderTable()"><option value="">All statuses</option><option>Available</option><option>Reserved</option><option>Sold</option></select></div><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Market</th><th>Price</th><th>Condition</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vehicleRows"><tr><td colspan="6" class="muted">No vehicles added yet.</td></tr></tbody></table></div></div>
-  </section>
-  <section class="page" id="page-add">
-   <div class="heading"><div><h2 id="formTitle">Add a Vehicle</h2><p>Enter accurate details for a new or used vehicle listing.</p></div></div>
-   <div class="notice">Use only vehicles you are authorized to advertise. Verify ownership or seller authority, vehicle identity, condition, history, price and market-specific documentation before publishing.</div>
-   <form class="panel" id="vehicleForm">
-    <input type="hidden" id="editId">
-    <div class="field-grid">
-     <div class="field"><label for="stock">Stock / Reference ID</label><input id="stock" placeholder="e.g. VDM-0001" required></div>
-     <div class="field"><label for="condition">Vehicle condition</label><select id="condition" required><option value="">Select condition</option><option>New</option><option>Used</option></select></div>
-     <div class="field"><label for="year">Model year</label><input id="year" type="number" min="1950" max="2035" placeholder="2024" required></div>
-     <div class="field"><label for="make">Make</label><input id="make" placeholder="Toyota, Ford, BMW…" required></div>
-     <div class="field"><label for="model">Model / Trim</label><input id="model" placeholder="Camry SE, X5…" required></div>
-     <div class="field"><label for="body">Body type</label><select id="body" required><option value="">Select type</option><option>SUV</option><option>Sedan</option><option>Hatchback</option><option>Pickup</option><option>Coupe</option><option>Van</option><option>Wagon</option><option>Convertible</option><option>Other</option></select></div>
-     <div class="field"><label for="market">Primary market</label><select id="market" required><option value="">Select market</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Italy</option><option>Dubai, UAE</option></select></div>
-     <div class="field"><label for="currency">Price currency</label><select id="currency" required><option>USD</option><option>GBP</option><option>CAD</option><option>EUR</option><option>AED</option></select></div>
-     <div class="field"><label for="price">Advertised price</label><input id="price" type="number" min="0" step="0.01" placeholder="25000" required></div>
-     <div class="field"><label for="mileage">Mileage / distance</label><input id="mileage" placeholder="e.g. 32,000 mi or 51,500 km" required></div>
-     <div class="field"><label for="transmission">Transmission</label><select id="transmission"><option>Automatic</option><option>Manual</option><option>CVT</option><option>Other</option></select></div>
-     <div class="field"><label for="fuel">Fuel / Power</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Plug-in Hybrid</option><option>Other</option></select></div>
-     <div class="field"><label for="status">Listing status</label><select id="status"><option>Available</option><option>Reserved</option><option>Sold</option><option>Draft</option></select></div>
-     <div class="field"><label for="vin">VIN / Vehicle ID (optional)</label><input id="vin" placeholder="Enter verified vehicle identifier"></div>
-     <div class="field full"><label for="description">Description and important condition notes</label><textarea id="description" placeholder="Describe features, service history, known defects and included equipment. Be accurate and transparent."></textarea></div>
-     <div class="field full"><label for="photos">Vehicle photos (up to 8)</label><input id="photos" type="file" accept="image/*" multiple><div class="photo-preview" id="photoPreview"></div><small class="muted">Prototype preview only. Images are not uploaded to secure server storage yet.</small></div>
-    </div>
-    <div class="form-actions"><button type="button" class="btn outline" onclick="resetForm()">Clear</button><button class="btn" type="submit">Save vehicle</button></div>
-   </form>
-  </section>
-  <section class="page" id="page-applications">
-   <div class="heading"><div><h2>Customer Applications</h2><p>Incoming vehicle enquiries and purchase applications.</p></div></div>
-   <div class="panel"><div class="empty">Customer applications will appear here after we build and connect the secure customer enquiry system.</div></div>
-  </section>
-  <section class="page" id="page-messages">
-   <div class="heading"><div><h2>Customer Messages</h2><p>Private customer support conversations.</p></div></div>
-   <div class="panel"><div class="empty">Private messaging will be added after the secure backend and customer accounts are connected.</div></div>
-  </section>
- </div>
+<main>
+<section id="page-overview" class="page">
+  <div class="page-head"><div><h1>Dashboard Overview</h1><p>Welcome to ValueDrive Motors administration.</p></div><button class="btn primary" onclick="showPage('add')">＋ Add Vehicle</button></div>
+  <div class="grid">
+    <div class="stat"><div class="label">Total vehicles</div><strong id="stat-total">0</strong></div>
+    <div class="stat"><div class="label">Available</div><strong id="stat-available">0</strong></div>
+    <div class="stat"><div class="label">Reserved</div><strong id="stat-reserved">0</strong></div>
+    <div class="stat"><div class="label">Sold</div><strong id="stat-sold">0</strong></div>
+  </div>
+  <div class="panel"><h2>Recently added vehicles</h2><div id="recent-list" class="empty">No vehicles have been added yet.</div></div>
+  <div class="notice" style="margin-top:18px">Prototype notice: this first admin page stores entries in this browser only. It is not yet connected to the secure Cloudflare database or live photo storage.</div>
+</section>
+
+<section id="page-vehicles" class="page hidden">
+  <div class="page-head"><div><h1>Manage Vehicles</h1><p>View and update your vehicle listings.</p></div><button class="btn primary" onclick="showPage('add')">＋ Add Vehicle</button></div>
+  <div class="panel">
+    <div class="toolbar"><input id="vehicle-search" placeholder="Search make, model or stock ID..." oninput="renderVehicles()"><select id="vehicle-status-filter" onchange="renderVehicles()"><option value="">All statuses</option><option>Available</option><option>Reserved</option><option>Sold</option><option>Draft</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Photo</th><th>Vehicle</th><th>Price</th><th>Market</th><th>Condition</th><th>Status</th><th>Actions</th></tr></thead><tbody id="vehicle-rows"></tbody></table></div>
+    <div id="vehicle-empty" class="empty hidden">No matching vehicles found.</div>
+  </div>
+</section>
+
+<section id="page-add" class="page hidden">
+  <div class="page-head"><div><h1 id="form-title">Add New Vehicle</h1><p>Enter the vehicle information below.</p></div><button class="btn" onclick="showPage('vehicles')">Back to vehicles</button></div>
+  <div class="panel">
+    <div class="notice">You can add up to 8 vehicle photos. For this prototype, photos are previewed in your browser; server uploads will be connected in the next integration stage.</div>
+    <form id="vehicle-form">
+      <input type="hidden" id="vehicle-id">
+      <div class="form-grid">
+        <div class="field"><label for="make">Make *</label><input id="make" required placeholder="e.g. Toyota"></div>
+        <div class="field"><label for="model">Model *</label><input id="model" required placeholder="e.g. Camry"></div>
+        <div class="field"><label for="year">Year *</label><input id="year" type="number" min="1900" max="2099" required placeholder="2022"></div>
+        <div class="field"><label for="price">Price *</label><input id="price" type="number" min="0" step="0.01" required placeholder="15000"></div>
+        <div class="field"><label for="currency">Currency *</label><select id="currency"><option>USD</option><option>GBP</option><option>CAD</option><option>EUR</option><option>AED</option></select></div>
+        <div class="field"><label for="condition">Condition *</label><select id="condition"><option>Used</option><option>New</option></select></div>
+        <div class="field"><label for="market">Primary market *</label><select id="market"><option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="DE">Germany</option><option value="FR">France</option><option value="NL">Netherlands</option><option value="IT">Italy</option><option value="AE">Dubai / UAE</option></select></div>
+        <div class="field"><label for="status">Listing status *</label><select id="status"><option>Available</option><option>Reserved</option><option>Sold</option><option>Draft</option></select></div>
+        <div class="field"><label for="mileage">Mileage</label><input id="mileage" type="number" min="0" placeholder="e.g. 45000"></div>
+        <div class="field"><label for="transmission">Transmission</label><select id="transmission"><option>Automatic</option><option>Manual</option><option>CVT</option><option>Other</option></select></div>
+        <div class="field"><label for="fuel">Fuel type</label><select id="fuel"><option>Petrol / Gasoline</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Plug-in Hybrid</option><option>Other</option></select></div>
+        <div class="field"><label for="body">Body type</label><select id="body"><option>Sedan</option><option>SUV</option><option>Hatchback</option><option>Coupe</option><option>Convertible</option><option>Pickup</option><option>Van</option><option>Wagon</option><option>Other</option></select></div>
+        <div class="field"><label for="colour">Exterior colour</label><input id="colour" placeholder="e.g. Black"></div>
+        <div class="field"><label for="stock">Stock ID</label><input id="stock" placeholder="e.g. VDM-0001"></div>
+        <div class="field span2"><label for="description">Vehicle description</label><textarea id="description" placeholder="Describe the vehicle, features, condition and important details..."></textarea></div>
+        <div class="field span2"><label for="photos">Vehicle photos (maximum 8)</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><div id="photo-preview" class="photo-preview"></div></div>
+      </div>
+      <div class="actions"><button class="btn primary" type="submit">Save Vehicle</button><button class="btn" type="button" onclick="resetForm();showPage('vehicles')">Cancel</button></div>
+    </form>
+  </div>
+</section>
+
+<section id="page-applications" class="page hidden">
+  <div class="page-head"><div><h1>Customer Applications</h1><p>Review customer enquiries and purchase requests.</p></div></div>
+  <div class="panel"><div class="notice">Customer applications will appear here after the public enquiry form is connected to the Cloudflare API. No live applications are connected yet.</div><div class="empty">No applications available.</div></div>
+</section>
+<section id="page-messages" class="page hidden">
+  <div class="page-head"><div><h1>Customer Messages</h1><p>Customer conversations and support messages.</p></div></div>
+  <div class="panel"><div class="notice">Private customer chat will be connected to the backend in a later stage. This page does not currently receive messages.</div><div class="empty">No messages available.</div></div>
+</section>
+<section id="page-settings" class="page hidden">
+  <div class="page-head"><div><h1>Website Settings</h1><p>Current marketplace configuration.</p></div></div>
+  <div class="panel"><h2>Supported markets</h2><p>United States · United Kingdom · Canada · Germany · France · Netherlands · Italy · Dubai / UAE</p><h2 style="margin-top:22px">Supported currencies</h2><p>USD · GBP · CAD · EUR · AED</p><div class="notice">Administrator authentication, database storage, secure image uploads and live settings will be configured during Cloudflare integration. Do not treat this prototype as a secured production admin system.</div></div>
+</section>
+<p class="footer-note">© <span id="year-now"></span> ValueDrive Motors. Administration prototype.</p>
 </main>
 </div>
+
 <script>
-const STORAGE_KEY="vdm_admin_vehicle_prototype_v1";
-let vehicles=[];
-try{vehicles=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(!Array.isArray(vehicles))vehicles=[]}catch(e){vehicles=[]}
-let selectedPhotos=[];
-const titles={overview:"Dashboard Overview",vehicles:"Manage Vehicles",add:"Add Vehicle",applications:"Customer Applications",messages:"Customer Messages"};
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));updateDashboard();renderTable()}
-function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById("page-"+name).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("topTitle").textContent=titles[name];if(name==="vehicles")renderTable();if(name==="overview")updateDashboard();window.scrollTo(0,0)}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function money(v){return new Intl.NumberFormat("en-US",{style:"currency",currency:v.currency||"USD",maximumFractionDigits:0}).format(Number(v.price)||0)}
-function updateDashboard(){document.getElementById("metricTotal").textContent=vehicles.length;document.getElementById("metricAvailable").textContent=vehicles.filter(v=>v.status==="Available").length;document.getElementById("metricReserved").textContent=vehicles.filter(v=>v.status==="Reserved").length;document.getElementById("metricSold").textContent=vehicles.filter(v=>v.status==="Sold").length;let recent=vehicles.slice(-5).reverse();document.getElementById("recentVehicles").innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Market</th><th>Price</th><th>Status</th></tr></thead><tbody>${recent.map(v=>`<tr><td>${esc(v.year)} ${esc(v.make)} ${esc(v.model)}</td><td>${esc(v.market)}</td><td>${money(v)}</td><td>${esc(v.status)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No vehicles have been added in this browser yet.</div>'}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderTable(){let q=(document.getElementById("vehicleSearch")?.value||"").toLowerCase(),st=document.getElementById("vehicleStatus")?.value||"";let list=vehicles.filter(v=>(!q||(v.stock+" "+v.make+" "+v.model).toLowerCase().includes(q))&&(!st||v.status===st));document.getElementById("vehicleRows").innerHTML=list.length?list.map(v=>`<tr><td><strong>${esc(v.year)} ${esc(v.make)} ${esc(v.model)}</strong><br><span class="muted small">${esc(v.stock)}</span></td><td>${esc(v.market)}</td><td>${money(v)}</td><td>${esc(v.condition)}</td><td><span class="pill ${v.status==="Available"?"green":v.status==="Reserved"?"amber":""}">${esc(v.status)}</span></td><td><button class="btn outline small" onclick="editVehicle('${v.id}')">Edit</button> <button class="btn danger small" onclick="deleteVehicle('${v.id}')">Delete</button></td></tr>`).join(""):'<tr><td colspan="6" class="muted">No matching vehicles.</td></tr>'}
-const ids=["stock","condition","year","make","model","body","market","currency","price","mileage","transmission","fuel","status","vin","description"];
-function resetForm(){document.getElementById("vehicleForm").reset();document.getElementById("editId").value="";document.getElementById("formTitle").textContent="Add a Vehicle";selectedPhotos=[];document.getElementById("photoPreview").innerHTML=""}
-document.getElementById("photos").addEventListener("change",e=>{selectedPhotos=Array.from(e.target.files||[]).slice(0,8);let box=document.getElementById("photoPreview");box.innerHTML="";selectedPhotos.forEach(f=>{let img=document.createElement("img");img.alt=f.name;img.src=URL.createObjectURL(f);box.appendChild(img)})});
-document.getElementById("vehicleForm").addEventListener("submit",e=>{e.preventDefault();let id=document.getElementById("editId").value||("vdm_"+Date.now());let item={id};ids.forEach(k=>item[k]=document.getElementById(k).value.trim());item.price=Number(item.price);let index=vehicles.findIndex(v=>v.id===id);if(index>=0){item.photoNames=vehicles[index].photoNames||[]}else item.photoNames=selectedPhotos.map(f=>f.name);if(index>=0)vehicles[index]=item;else vehicles.push(item);save();resetForm();showPage("vehicles");alert("Vehicle saved in this browser prototype. It has not been published to the public website.")});
-function editVehicle(id){let v=vehicles.find(x=>x.id===id);if(!v)return;showPage("add");document.getElementById("formTitle").textContent="Edit Vehicle";document.getElementById("editId").value=id;ids.forEach(k=>document.getElementById(k).value=v[k]??"");}
-function deleteVehicle(id){if(!confirm("Delete this prototype vehicle entry from this browser?"))return;vehicles=vehicles.filter(v=>v.id!==id);save()}
-updateDashboard();renderTable();
+const STORAGE_KEY='valuedrive_admin_vehicles_v1';
+let vehicles=loadVehicles(), selectedPhotos=[];
+function loadVehicles(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return[]}}
+function saveVehicles(){localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));updateDashboard();renderVehicles()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));document.getElementById('page-'+name).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='vehicles')renderVehicles();if(name==='overview')updateDashboard();window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function currencyText(v){try{return new Intl.NumberFormat(undefined,{style:'currency',currency:v.currency||'USD',maximumFractionDigits:0}).format(Number(v.price)||0)}catch(e){return (v.currency||'USD')+' '+v.price}}
+function statusClass(s){return String(s||'Draft').toLowerCase()}
+function updateDashboard(){document.getElementById('stat-total').textContent=vehicles.length;['Available','Reserved','Sold'].forEach(s=>document.getElementById('stat-'+s.toLowerCase()).textContent=vehicles.filter(v=>v.status===s).length);const recent=[...vehicles].reverse().slice(0,5);document.getElementById('recent-list').innerHTML=recent.length?'<div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Price</th><th>Status</th></tr></thead><tbody>'+recent.map(v=>`<tr><td>${esc(v.year)} ${esc(v.make)} ${esc(v.model)}</td><td>${esc(currencyText(v))}</td><td><span class="pill ${statusClass(v.status)}">${esc(v.status)}</span></td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">No vehicles have been added yet.</div>'}
+function renderVehicles(){const q=(document.getElementById('vehicle-search')?.value||'').toLowerCase();const status=document.getElementById('vehicle-status-filter')?.value||'';const list=vehicles.filter(v=>(!status||v.status===status)&&[v.make,v.model,v.stock,v.year].join(' ').toLowerCase().includes(q));const body=document.getElementById('vehicle-rows');if(!body)return;body.innerHTML=list.map(v=>`<tr><td>${v.photos?.[0]?`<img class="vehicle-thumb" src="${v.photos[0]}" alt="">`:'—'}</td><td><strong>${esc(v.year)} ${esc(v.make)} ${esc(v.model)}</strong><br><span class="muted">${esc(v.stock||'No stock ID')}</span></td><td>${esc(currencyText(v))}</td><td>${esc(v.market)}</td><td>${esc(v.condition)}</td><td><span class="pill ${statusClass(v.status)}">${esc(v.status)}</span></td><td><div class="actions"><button class="btn small" onclick="editVehicle('${v.id}')">Edit</button><button class="btn small danger" onclick="deleteVehicle('${v.id}')">Delete</button></div></td></tr>`).join('');document.getElementById('vehicle-empty').classList.toggle('hidden',list.length>0)}
+function resetForm(){document.getElementById('vehicle-form').reset();document.getElementById('vehicle-id').value='';document.getElementById('form-title').textContent='Add New Vehicle';selectedPhotos=[];document.getElementById('photo-preview').innerHTML=''}
+document.getElementById('photos').addEventListener('change',async e=>{const files=[...e.target.files];if(files.length>8){alert('Please select no more than 8 photos.');e.target.value='';return}selectedPhotos=[];for(const f of files){if(!f.type.startsWith('image/'))continue;selectedPhotos.push(await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)}))}document.getElementById('photo-preview').innerHTML=selectedPhotos.map(src=>`<img src="${src}" alt="Vehicle preview">`).join('')});
+document.getElementById('vehicle-form').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('vehicle-id').value||('vdm_'+Date.now());const old=vehicles.find(v=>v.id===id);const v={id,make:make.value.trim(),model:model.value.trim(),year:Number(year.value),price:Number(price.value),currency:currency.value,condition:condition.value,market:market.value,status:status.value,mileage:mileage.value,transmission:transmission.value,fuel:fuel.value,body:body.value,colour:colour.value.trim(),stock:stock.value.trim(),description:description.value.trim(),photos:selectedPhotos.length?selectedPhotos:(old?.photos||[]),updatedAt:new Date().toISOString()};if(old)vehicles=vehicles.map(x=>x.id===id?v:x);else vehicles.push(v);try{saveVehicles();resetForm();showPage('vehicles');alert('Vehicle saved in this browser. Remember: it is not yet published to the live website.')}catch(err){alert('Unable to save. The photos may be too large for browser storage. Try fewer or smaller photos.')}});
+function editVehicle(id){const v=vehicles.find(x=>x.id===id);if(!v)return;showPage('add');document.getElementById('form-title').textContent='Edit Vehicle';document.getElementById('vehicle-id').value=v.id;['make','model','year','price','currency','condition','market','status','mileage','transmission','fuel','body','colour','stock','description'].forEach(k=>document.getElementById(k).value=v[k]??'');selectedPhotos=v.photos||[];document.getElementById('photo-preview').innerHTML=selectedPhotos.map(src=>`<img src="${src}" alt="Vehicle preview">`).join('')}
+function deleteVehicle(id){const v=vehicles.find(x=>x.id===id);if(!v||!confirm(`Delete ${v.year} ${v.make} ${v.model}?`))return;vehicles=vehicles.filter(x=>x.id!==id);saveVehicles()}
+document.getElementById('year-now').textContent=new Date().getFullYear();updateDashboard();renderVehicles();
 </script>
 </body>
 </html>
