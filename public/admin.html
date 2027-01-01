@@ -1,808 +1,450 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ValueDrive Motors | Admin Dashboard</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ValueDrive Motors | Admin</title>
 <style>
-:root {
-  --black:#111111;
-  --dark:#1c1c1c;
-  --silver:#bfc3c7;
-  --white:#ffffff;
-  --grey:#777;
-  --light:#f3f4f5;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:#222;
-}
-
-button,input,select,textarea { font:inherit; }
-
-button {
-  cursor:pointer;
-  border:0;
-  padding:11px 16px;
-  border-radius:5px;
-}
-
-.login {
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#111;
-}
-
-.login-box {
-  background:white;
-  width:100%;
-  max-width:390px;
-  padding:30px;
-  border-radius:10px;
-}
-
-.logo {
-  font-size:25px;
-  font-weight:bold;
-  letter-spacing:1px;
-  color:white;
-}
-
-.logo span { color:#aaa; }
-
-.login-box h2 { text-align:center; }
-
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  border:1px solid #ddd;
-  border-radius:5px;
-  margin:7px 0 15px;
-  background:white;
-}
-
-.primary {
-  background:#111;
-  color:white;
-}
-
-.secondary {
-  background:#ddd;
-  color:#111;
-}
-
-.danger {
-  background:#b52b2b;
-  color:white;
-}
-
-.success {
-  background:#267344;
-  color:white;
-}
-
-.full { width:100%; }
-
-header {
-  background:#111;
-  color:white;
-  padding:17px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-
-.layout {
-  display:flex;
-  min-height:calc(100vh - 65px);
-}
-
-.sidebar {
-  width:230px;
-  background:#1b1b1b;
-  color:white;
-  padding:20px 12px;
-  flex-shrink:0;
-}
-
-.sidebar button {
-  display:block;
-  width:100%;
-  text-align:left;
-  background:transparent;
-  color:#ddd;
-  margin-bottom:7px;
-}
-
-.sidebar button:hover,
-.sidebar button.active {
-  background:#444;
-  color:white;
-}
-
-main {
-  flex:1;
-  padding:25px;
-  min-width:0;
-}
-
-.page { display:none; }
-.page.active { display:block; }
-
-h2 { margin-top:0; }
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-  margin-bottom:25px;
-}
-
-.stat {
-  background:white;
-  padding:20px;
-  border-radius:8px;
-  border-left:4px solid #777;
-}
-
-.stat strong {
-  display:block;
-  font-size:28px;
-  margin-top:10px;
-}
-
-.panel {
-  background:white;
-  border-radius:8px;
-  padding:20px;
-  margin-bottom:20px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  background:white;
-}
-
-th,td {
-  padding:13px;
-  border-bottom:1px solid #eee;
-  text-align:left;
-  font-size:14px;
-}
-
-th {
-  background:#eee;
-}
-
-.table-wrap {
-  overflow-x:auto;
-}
-
-.car-image {
-  width:75px;
-  height:55px;
-  object-fit:cover;
-  border-radius:5px;
-}
-
-.actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-}
-
-.actions button {
-  padding:7px 10px;
-  font-size:12px;
-}
-
-.preview {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:10px 0;
-}
-
-.preview img {
-  width:100px;
-  height:75px;
-  object-fit:cover;
-  border-radius:5px;
-}
-
-.notice {
-  background:#eee;
-  padding:12px;
-  border-radius:5px;
-  font-size:13px;
-  color:#444;
-  margin-bottom:15px;
-}
-
-@media(max-width:800px) {
-  .layout { display:block; }
-  .sidebar {
-    width:100%;
-    display:flex;
-    overflow-x:auto;
-    padding:8px;
-  }
-  .sidebar button {
-    min-width:125px;
-    margin:0 4px;
-    font-size:12px;
-    text-align:center;
-  }
-  .stats { grid-template-columns:repeat(2,1fr); }
-  main { padding:15px; }
-}
-
-@media(max-width:500px) {
-  .grid { grid-template-columns:1fr; }
-  .stats { gap:8px; }
-  .stat { padding:13px; }
-  header { flex-wrap:wrap; }
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f6;color:#171a1d;font-family:Arial,sans-serif}
+.top{background:#111315;color:white;padding:20px 4%;display:flex;justify-content:space-between;align-items:center}
+.top small{display:block;color:#b7bec5;margin-top:5px}
+.wrap{width:min(1200px,92%);margin:28px auto}
+.panel{background:white;border:1px solid #e0e4e7;border-radius:12px;padding:20px;margin-bottom:18px}
+.hidden{display:none!important}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d7dce0;border-radius:7px;font:inherit;margin:6px 0 13px}
+label{font-size:12px;font-weight:bold;color:#59616a}
+.btn{background:#15181b;color:white;border:0;border-radius:7px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.btn.alt{background:#626b74}
+.btn.danger{background:#8c3030}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:#e3e7ea;color:#222;border:0;border-radius:7px;padding:11px;cursor:pointer}
+.tabs button.active{background:#171a1d;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#f1f3f4;padding:16px;border-radius:8px}
+.stat b{font-size:25px;display:block;margin-top:7px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+td,th{text-align:left;padding:11px;border-bottom:1px solid #e7eaec;font-size:13px;vertical-align:top}
+.muted{color:#6d767e;font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.application{border:1px solid #e0e4e7;border-radius:10px;padding:15px;margin:12px 0}
+.application h3{margin:0 0 8px}
+.pill{display:inline-block;background:#edf0f2;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:bold}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}
+.top{align-items:flex-start;gap:12px;flex-direction:column}
 }
 </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
-<section class="login" id="loginScreen">
-  <div class="login-box">
-    <h2>ValueDrive Motors</h2>
-    <p style="text-align:center;color:#777">
-      Administration Login
-    </p>
-
-    <label>Username</label>
-    <input id="username" placeholder="Enter username">
-
-    <label>Password</label>
-    <input id="password" type="password" placeholder="Enter password">
-
-    <button class="primary full" onclick="login()">
-      Login to Dashboard
-    </button>
-
-    <p id="loginError" style="color:red;text-align:center"></p>
-
-    <p style="font-size:12px;color:#888;text-align:center">
-      Initial demonstration login: admin / ChangeMe123!
-    </p>
-  </div>
-</section>
-
-<!-- ADMIN DASHBOARD -->
-<div id="adminScreen" style="display:none">
-
-<header>
-  <div class="logo">VALUE<span>DRIVE</span> MOTORS</div>
-  <button class="secondary" onclick="logout()">Logout</button>
+<header class="top">
+<div>
+<b>VALUEDRIVE MOTORS</b>
+<small>Administration dashboard</small>
+</div>
+<button id="logout" class="btn alt hidden">Log out</button>
 </header>
 
-<div class="layout">
+<main class="wrap">
 
-<nav class="sidebar">
-  <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
-  <button onclick="showPage('vehicles',this)">Manage Vehicles</button>
-  <button onclick="showPage('add',this)">Add New Vehicle</button>
-  <button onclick="showPage('enquiries',this)">Customer Enquiries</button>
-</nav>
+<section id="login" class="panel" style="max-width:440px;margin:55px auto">
+<h2>Administrator login</h2>
+<p class="muted">Sign in to manage vehicle listings and customer applications.</p>
 
-<main>
+<form id="loginForm">
+<label>Username</label>
+<input name="username" required autocomplete="username">
 
-<!-- DASHBOARD -->
-<section class="page active" id="dashboard">
-  <h2>Dashboard Overview</h2>
+<label>Password</label>
+<input name="password" type="password" required autocomplete="current-password">
 
-  <div class="stats">
-    <div class="stat">Total Vehicles<strong id="totalCars">0</strong></div>
-    <div class="stat">Available<strong id="availableCars">0</strong></div>
-    <div class="stat">Sold Vehicles<strong id="soldCars">0</strong></div>
-    <div class="stat">Enquiries<strong id="totalEnquiries">0</strong></div>
-  </div>
-
-  <div class="panel">
-    <h3>Welcome to ValueDrive Motors</h3>
-    <p>
-      Manage your vehicle inventory and customer enquiries
-      from one administration dashboard.
-    </p>
-    <button class="primary" onclick="showPage('add')">
-      + Add New Vehicle
-    </button>
-  </div>
-
-  <div class="panel">
-    <h3>Recent Vehicles</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Vehicle</th>
-            <th>Price</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="recentCars"></tbody>
-      </table>
-    </div>
-  </div>
+<button class="btn">Sign in</button>
+<p id="loginMsg" class="muted"></p>
+</form>
 </section>
 
-<!-- VEHICLES -->
-<section class="page" id="vehicles">
-  <h2>Manage Vehicles</h2>
+<section id="dashboard" class="hidden">
 
-  <div class="panel">
-    <input id="searchCar" placeholder="Search vehicle..." oninput="renderCars()">
+<div class="tabs">
+<button class="active" data-tab="overview">Overview</button>
+<button data-tab="vehicles">Manage Vehicles</button>
+<button data-tab="add">Add Vehicle</button>
+<button data-tab="applications">Customer Applications</button>
+</div>
 
-    <select id="filterStatus" onchange="renderCars()">
-      <option value="">All Vehicles</option>
-      <option value="Available">Available</option>
-      <option value="Sold">Sold</option>
-    </select>
+<section id="overview" class="panel">
+<h2>Dashboard overview</h2>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Vehicle</th>
-            <th>Price</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="carTable"></tbody>
-      </table>
-    </div>
-  </div>
+<div class="stats">
+<div class="stat">Total vehicles<b id="total">0</b></div>
+<div class="stat">Available<b id="available">0</b></div>
+<div class="stat">Sold<b id="sold">0</b></div>
+<div class="stat">Applications<b id="appTotal">0</b></div>
+</div>
+
+<h3>Recent applications</h3>
+<div id="recentApps" class="muted">Loading…</div>
 </section>
 
-<!-- ADD VEHICLE -->
-<section class="page" id="add">
-  <h2 id="formTitle">Add New Vehicle</h2>
-
-  <div class="panel">
-    <form id="carForm">
-
-      <input type="hidden" id="editId">
-
-      <div class="grid">
-        <div>
-          <label>Vehicle Make</label>
-          <input id="make" required placeholder="e.g. Toyota">
-        </div>
-
-        <div>
-          <label>Vehicle Model</label>
-          <input id="model" required placeholder="e.g. Camry">
-        </div>
-
-        <div>
-          <label>Year</label>
-          <input id="year" type="number" required>
-        </div>
-
-        <div>
-          <label>Price (USD)</label>
-          <input id="price" type="number" min="0" required>
-        </div>
-
-        <div>
-          <label>Condition</label>
-          <select id="condition">
-            <option>Used</option>
-            <option>New</option>
-          </select>
-        </div>
-
-        <div>
-          <label>Body Type</label>
-          <select id="body">
-            <option>Sedan</option>
-            <option>SUV</option>
-            <option>Hatchback</option>
-            <option>Coupe</option>
-            <option>Truck</option>
-            <option>Van</option>
-            <option>Convertible</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div>
-          <label>Transmission</label>
-          <select id="transmission">
-            <option>Automatic</option>
-            <option>Manual</option>
-            <option>CVT</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div>
-          <label>Fuel Type</label>
-          <select id="fuel">
-            <option>Petrol</option>
-            <option>Diesel</option>
-            <option>Hybrid</option>
-            <option>Electric</option>
-          </select>
-        </div>
-
-        <div>
-          <label>Mileage</label>
-          <input id="mileage" placeholder="e.g. 45,000 miles">
-        </div>
-
-        <div>
-          <label>Exterior Colour</label>
-          <input id="colour" placeholder="e.g. Black">
-        </div>
-
-        <div>
-          <label>Location</label>
-          <input id="location" placeholder="Vehicle location">
-        </div>
-
-        <div>
-          <label>Availability</label>
-          <select id="status">
-            <option>Available</option>
-            <option>Sold</option>
-          </select>
-        </div>
-      </div>
-
-      <label>Vehicle Description</label>
-      <textarea id="description" rows="5"
-        placeholder="Describe the vehicle, features and condition..."></textarea>
-
-      <label>Upload Vehicle Photos (Multiple)</label>
-      <input type="file" id="photos" accept="image/*" multiple>
-
-      <div id="photoPreview" class="preview"></div>
-
-      <button type="submit" class="primary full">
-        Save Vehicle
-      </button>
-
-      <button type="button" class="secondary full"
-        style="margin-top:10px" onclick="resetForm()">
-        Clear Form
-      </button>
-
-    </form>
-  </div>
+<section id="vehicles" class="panel hidden">
+<h2>Vehicle inventory</h2>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Vehicle</th>
+<th>Price</th>
+<th>Condition</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="vehicleRows"></tbody>
+</table>
+</div>
 </section>
 
-<!-- ENQUIRIES -->
-<section class="page" id="enquiries">
-  <h2>Customer Enquiries</h2>
+<section id="add" class="panel hidden">
+<h2>Add a vehicle</h2>
+<p class="muted">A unique VDM stock code is generated automatically when the vehicle is saved.</p>
 
-  <div class="panel">
-    <div class="notice">
-      Customer enquiries received through the public website
-      will appear here once the website backend is connected.
-    </div>
+<form id="vehicleForm">
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Customer</th>
-            <th>Vehicle</th>
-            <th>Contact</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="enquiryTable"></tbody>
-      </table>
-    </div>
-  </div>
+<div class="grid">
+
+<div>
+<label>Make *</label>
+<input name="make" required>
+</div>
+
+<div>
+<label>Model *</label>
+<input name="model" required>
+</div>
+
+<div>
+<label>Year</label>
+<input name="year" type="number" min="1900" max="2100">
+</div>
+
+<div>
+<label>Price *</label>
+<input name="price" type="number" min="0" step="0.01" required>
+</div>
+
+<div>
+<label>Currency</label>
+<select name="currency">
+<option>USD</option>
+<option>GBP</option>
+<option>CAD</option>
+<option>EUR</option>
+<option>AED</option>
+</select>
+</div>
+
+<div>
+<label>Condition</label>
+<select name="condition">
+<option>Used</option>
+<option>New</option>
+</select>
+</div>
+
+<div>
+<label>Primary market / location</label>
+<input name="location" placeholder="United States, UK, etc.">
+</div>
+
+<div>
+<label>Listing status</label>
+<select name="status">
+<option>Available</option>
+<option>Sold</option>
+</select>
+</div>
+
+<div>
+<label>Body type</label>
+<select name="body">
+<option value="">Select</option>
+<option>SUV</option>
+<option>Sedan</option>
+<option>Hatchback</option>
+<option>Pickup</option>
+<option>Coupe</option>
+<option>Van</option>
+<option>Wagon</option>
+<option>Convertible</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Transmission</label>
+<select name="transmission">
+<option value="">Select</option>
+<option>Automatic</option>
+<option>Manual</option>
+<option>CVT</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Fuel type</label>
+<select name="fuel">
+<option value="">Select</option>
+<option>Petrol / Gasoline</option>
+<option>Diesel</option>
+<option>Hybrid</option>
+<option>Electric</option>
+<option>Plug-in Hybrid</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Mileage</label>
+<input name="mileage">
+</div>
+
+<div>
+<label>Exterior colour</label>
+<input name="colour">
+</div>
+
+<div>
+<label>VIN / Vehicle ID (optional)</label>
+<input name="vin">
+</div>
+
+<div class="wide">
+<label>Description</label>
+<textarea name="description" rows="4"></textarea>
+</div>
+
+</div>
+
+<button class="btn">Save vehicle</button>
+<p id="vehicleMsg" class="muted"></p>
+</form>
 </section>
 
+<section id="applications" class="panel hidden">
+<h2>Customer applications</h2>
+<p class="muted">Applications are stored in the Cloudflare D1 database. Review shipping details, vehicle snapshot and payment preference below.</p>
+<div id="applicationsList">Loading applications…</div>
+</section>
+
+</section>
 </main>
-</div>
-</div>
 
 <script>
-const STORAGE_KEY = "valuedrive_vehicles";
-const ENQUIRY_KEY = "valuedrive_enquiries";
+let token=sessionStorage.getItem('vdm_admin_token')||'';
+let vehicles=[],applications=[];
 
-let cars = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-let enquiries = JSON.parse(localStorage.getItem(ENQUIRY_KEY) || "[]");
-let selectedPhotos = [];
+const $=id=>document.getElementById(id);
 
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(cars));
-  localStorage.setItem(ENQUIRY_KEY, JSON.stringify(enquiries));
-  updateDashboard();
+async function api(path,options={}){
+const r=await fetch(path,{
+...options,
+headers:{
+...(options.headers||{}),
+Authorization:'Bearer '+token
+}
+});
+const d=await r.json();
+if(!r.ok||d.success===false)throw Error(d.message||'Request failed');
+return d;
 }
 
-function login() {
-  const user = document.getElementById("username").value;
-  const pass = document.getElementById("password").value;
-
-  if (user === "admin" && pass === "ChangeMe123!") {
-    document.getElementById("loginScreen").style.display = "none";
-    document.getElementById("adminScreen").style.display = "block";
-    renderAll();
-  } else {
-    document.getElementById("loginError").textContent =
-      "Incorrect username or password.";
-  }
+function showDashboard(){
+$('login').classList.add('hidden');
+$('dashboard').classList.remove('hidden');
+$('logout').classList.remove('hidden');
+refresh();
 }
 
-function logout() {
-  document.getElementById("adminScreen").style.display = "none";
-  document.getElementById("loginScreen").style.display = "flex";
+function tab(name){
+document.querySelectorAll('[data-tab]').forEach(b=>
+b.classList.toggle('active',b.dataset.tab===name)
+);
+['overview','vehicles','add','applications'].forEach(x=>
+$(x).classList.toggle('hidden',x!==name)
+);
+if(name==='applications')loadApplications();
+if(name==='vehicles')loadVehicles();
 }
 
-function showPage(id, btn) {
-  document.querySelectorAll(".page").forEach(p =>
-    p.classList.remove("active")
-  );
+document.querySelectorAll('[data-tab]').forEach(b=>
+b.onclick=()=>tab(b.dataset.tab)
+);
 
-  document.getElementById(id).classList.add("active");
+$('loginForm').onsubmit=async e=>{
+e.preventDefault();
+$('loginMsg').textContent='Signing in…';
 
-  document.querySelectorAll(".sidebar button").forEach(b =>
-    b.classList.remove("active")
-  );
+const body=Object.fromEntries(new FormData(e.target));
 
-  if (btn) btn.classList.add("active");
-
-  if (id === "vehicles") renderCars();
-  if (id === "dashboard") updateDashboard();
-  if (id === "enquiries") renderEnquiries();
-}
-
-function money(value) {
-  return "$" + Number(value || 0).toLocaleString("en-US");
-}
-
-document.getElementById("photos").addEventListener("change", async function(e) {
-  const files = Array.from(e.target.files);
-
-  if (files.some(file => !file.type.startsWith("image/"))) {
-    alert("Please select image files only.");
-    this.value = "";
-    return;
-  }
-
-  const total = files.reduce((sum, file) => sum + file.size, 0);
-
-  if (total > 10 * 1024 * 1024) {
-    alert("Please select photos totalling no more than 10 MB at a time.");
-    this.value = "";
-    return;
-  }
-
-  selectedPhotos = await Promise.all(files.map(file => new Promise(resolve => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.readAsDataURL(file);
-  })));
-
-  showPreview();
+try{
+const r=await fetch('/api/admin/login',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(body)
 });
 
-function showPreview() {
-  const box = document.getElementById("photoPreview");
-  box.innerHTML = "";
+const d=await r.json();
 
-  selectedPhotos.forEach(src => {
-    const img = document.createElement("img");
-    img.src = src;
-    box.appendChild(img);
-  });
+if(!r.ok||!d.success)throw Error(d.message||'Login failed');
+
+token=d.token;
+sessionStorage.setItem('vdm_admin_token',token);
+showDashboard();
+
+}catch(err){
+$('loginMsg').textContent=err.message;
+}
+};
+
+$('logout').onclick=()=>{
+sessionStorage.removeItem('vdm_admin_token');
+token='';
+location.reload();
+};
+
+async function refresh(){
+try{
+const d=await api('/api/admin/statistics');
+
+$('total').textContent=d.vehicles.total||0;
+$('available').textContent=d.vehicles.available||0;
+$('sold').textContent=d.vehicles.sold||0;
+$('appTotal').textContent=d.enquiries||0;
+
+loadApplications();
+
+}catch(e){
+alert(e.message);
+}
 }
 
-document.getElementById("carForm").addEventListener("submit", function(e) {
-  e.preventDefault();
+async function loadVehicles(){
+try{
+const d=await api('/api/admin/vehicles');
+vehicles=d.vehicles||[];
 
-  const id = document.getElementById("editId").value;
+$('vehicleRows').innerHTML=vehicles.map(v=>`
+<tr>
+<td><b>${v.vehicle_code||''}</b></td>
+<td>${v.year||''} ${v.make} ${v.model}<br><small>${v.location||''}</small></td>
+<td>${v.currency||'USD'} ${Number(v.price).toLocaleString()}</td>
+<td>${v.condition}</td>
+<td>${v.status}</td>
+</tr>
+`).join('')||'<tr><td colspan="5">No vehicles yet.</td></tr>';
 
-  const existing = cars.find(c => c.id === id);
+}catch(e){
+$('vehicleRows').innerHTML=`<tr><td colspan="5">${e.message}</td></tr>`;
+}
+}
 
-  const car = {
-    id: id || Date.now().toString(),
-    make: document.getElementById("make").value.trim(),
-    model: document.getElementById("model").value.trim(),
-    year: document.getElementById("year").value,
-    price: document.getElementById("price").value,
-    condition: document.getElementById("condition").value,
-    body: document.getElementById("body").value,
-    transmission: document.getElementById("transmission").value,
-    fuel: document.getElementById("fuel").value,
-    mileage: document.getElementById("mileage").value,
-    colour: document.getElementById("colour").value,
-    location: document.getElementById("location").value,
-    status: document.getElementById("status").value,
-    description: document.getElementById("description").value,
-    photos: selectedPhotos.length
-      ? selectedPhotos
-      : (existing ? existing.photos : [])
-  };
+$('vehicleForm').onsubmit=async e=>{
+e.preventDefault();
 
-  if (existing) {
-    cars = cars.map(c => c.id === id ? car : c);
-  } else {
-    cars.push(car);
-  }
+const b=$('vehicleMsg');
+b.textContent='Saving vehicle…';
 
-  saveData();
-  resetForm();
-  renderCars();
+const data=Object.fromEntries(new FormData(e.target));
 
-  alert(existing ? "Vehicle updated." : "Vehicle added successfully.");
-  showPage("vehicles");
+try{
+const d=await api('/api/admin/vehicles',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(data)
 });
 
-function resetForm() {
-  document.getElementById("carForm").reset();
-  document.getElementById("editId").value = "";
-  document.getElementById("formTitle").textContent = "Add New Vehicle";
-  selectedPhotos = [];
-  document.getElementById("photoPreview").innerHTML = "";
+b.textContent=`Saved successfully. Unique vehicle code: ${d.vehicle.vehicle_code}`;
+
+e.target.reset();
+await refresh();
+tab('vehicles');
+
+}catch(err){
+b.textContent=err.message;
+}
+};
+
+async function loadApplications(){
+try{
+const d=await api('/api/admin/enquiries');
+applications=d.enquiries||[];
+
+$('applicationsList').innerHTML=applications.map(a=>`
+<article class="application">
+
+<h3>${a.name} <span class="pill">${a.status}</span></h3>
+
+<p><b>Application:</b> ${a.id} · <b>Date:</b> ${a.created_at||''}</p>
+
+<p><b>Contact:</b> ${a.phone} · ${a.email||'No email'}</p>
+
+<p><b>Shipping address:</b> ${a.address||''}, ${a.city||''}, ${a.state||''} ${a.postal_code||''}, ${a.destination_country||a.country||''}</p>
+
+<p><b>Vehicle:</b> ${a.vehicle_code||''} — ${a.vehicle||''}</p>
+
+<p><b>Vehicle snapshot:</b> ${a.vehicle_condition||''} · ${a.vehicle_mileage||'Mileage n/a'} · ${a.vehicle_transmission||''} · ${a.vehicle_fuel||''} · ${a.vehicle_colour||''}</p>
+
+<p><b>Price at application:</b> ${a.vehicle_currency||'USD'} ${Number(a.vehicle_price||0).toLocaleString()}</p>
+
+<p><b>Payment preference:</b> <strong>${a.payment_method||'Not specified'}</strong></p>
+
+<p><b>Additional information:</b> ${a.message||'None'}</p>
+
+<label>Update status</label>
+
+<select id="st-${a.id}">
+${['New','Contacted','Approved','In Progress','Completed','Declined'].map(s=>
+`<option ${s===a.status?'selected':''}>${s}</option>`
+).join('')}
+</select>
+
+<button class="btn" onclick="updateStatus('${a.id}')">Save status</button>
+
+</article>
+`).join('')||'<p class="muted">No applications received yet.</p>';
+
+$('recentApps').textContent=applications.length
+?`${applications.length} application(s) received. Open Customer Applications to review.`
+:'No applications received yet.';
+
+}catch(e){
+$('applicationsList').textContent=e.message;
+}
 }
 
-function editCar(id) {
-  const c = cars.find(x => x.id === id);
-  if (!c) return;
+async function updateStatus(id){
+try{
+const status=$('st-'+id).value;
 
-  document.getElementById("editId").value = c.id;
-  document.getElementById("make").value = c.make;
-  document.getElementById("model").value = c.model;
-  document.getElementById("year").value = c.year;
-  document.getElementById("price").value = c.price;
-  document.getElementById("condition").value = c.condition;
-  document.getElementById("body").value = c.body;
-  document.getElementById("transmission").value = c.transmission;
-  document.getElementById("fuel").value = c.fuel;
-  document.getElementById("mileage").value = c.mileage;
-  document.getElementById("colour").value = c.colour;
-  document.getElementById("location").value = c.location;
-  document.getElementById("status").value = c.status;
-  document.getElementById("description").value = c.description;
+await api('/api/admin/enquiries/'+encodeURIComponent(id),{
+method:'PATCH',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({status})
+});
 
-  selectedPhotos = [];
-  document.getElementById("photos").value = "";
-  document.getElementById("photoPreview").innerHTML = "";
+await loadApplications();
 
-  document.getElementById("formTitle").textContent = "Edit Vehicle";
-  showPage("add");
+}catch(e){
+alert(e.message);
+}
 }
 
-function deleteCar(id) {
-  if (!confirm("Are you sure you want to delete this vehicle?")) return;
-
-  cars = cars.filter(c => c.id !== id);
-  saveData();
-  renderCars();
-}
-
-function changeStatus(id) {
-  const car = cars.find(c => c.id === id);
-  if (!car) return;
-
-  car.status = car.status === "Available" ? "Sold" : "Available";
-  saveData();
-  renderCars();
-}
-
-function renderCars() {
-  const search = (document.getElementById("searchCar")?.value || "").toLowerCase();
-  const status = document.getElementById("filterStatus")?.value || "";
-
-  const filtered = cars.filter(c => {
-    const matches = (c.make + " " + c.model + " " + c.year).toLowerCase().includes(search);
-    return matches && (!status || c.status === status);
-  });
-
-  document.getElementById("carTable").innerHTML = filtered.map(c => `
-    <tr>
-      <td>${c.photos && c.photos.length
-        ? `<img class="car-image" src="${c.photos[0]}">`
-        : "No photo"}</td>
-      <td>${escapeHTML(c.year)} ${escapeHTML(c.make)} ${escapeHTML(c.model)}</td>
-      <td>${money(c.price)}</td>
-      <td>${escapeHTML(c.status)}</td>
-      <td>
-        <div class="actions">
-          <button class="secondary" onclick="editCar('${c.id}')">Edit</button>
-          <button class="success" onclick="changeStatus('${c.id}')">Change Status</button>
-          <button class="danger" onclick="deleteCar('${c.id}')">Delete</button>
-        </div>
-      </td>
-    </tr>
-  `).join("") || `<tr><td colspan="5">No vehicles found.</td></tr>`;
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[char]));
-}
-
-function updateDashboard() {
-  document.getElementById("totalCars").textContent = cars.length;
-  document.getElementById("availableCars").textContent =
-    cars.filter(c => c.status === "Available").length;
-  document.getElementById("soldCars").textContent =
-    cars.filter(c => c.status === "Sold").length;
-  document.getElementById("totalEnquiries").textContent = enquiries.length;
-
-  document.getElementById("recentCars").innerHTML =
-    cars.slice(-5).reverse().map(c => `
-      <tr>
-        <td>${escapeHTML(c.make)} ${escapeHTML(c.model)}</td>
-        <td>${money(c.price)}</td>
-        <td>${escapeHTML(c.status)}</td>
-      </tr>
-    `).join("") || `<tr><td colspan="3">No vehicles added yet.</td></tr>`;
-}
-
-function renderEnquiries() {
-  document.getElementById("enquiryTable").innerHTML =
-    enquiries.map(e => `
-      <tr>
-        <td>${escapeHTML(e.name)}</td>
-        <td>${escapeHTML(e.vehicle)}</td>
-        <td>${escapeHTML(e.contact)}</td>
-        <td>${escapeHTML(e.status || "New")}</td>
-        <td>
-          <button class="success" onclick="updateEnquiry('${e.id}')">
-            Mark Reviewed
-          </button>
-        </td>
-      </tr>
-    `).join("") || `<tr><td colspan="5">No enquiries available.</td></tr>`;
-}
-
-function updateEnquiry(id) {
-  enquiries = enquiries.map(e =>
-    e.id === id ? {...e, status:"Reviewed"} : e
-  );
-
-  saveData();
-  renderEnquiries();
-}
-
-function renderAll() {
-  renderCars();
-  renderEnquiries();
-  updateDashboard();
-}
-
-renderAll();
+if(token)showDashboard();
 </script>
 
 </body>
