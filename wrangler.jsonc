@@ -8,6 +8,9 @@
     "directory": "./public",
     "binding": "ASSETS"
   },
+  "vars": {
+    "ADMIN_USERNAME": "Komolafek5"
+  },
   "d1_databases": [
     {
       "binding": "DB",
