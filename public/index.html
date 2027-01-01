@@ -1,777 +1,454 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101114">
+<meta name="theme-color" content="#111827">
 <title>ValueDrive Motors | Quality Cars at Affordable Prices</title>
-<meta name="description" content="Discover quality new and used vehicles at ValueDrive Motors. Explore affordable cars for customers worldwide.">
-
+<meta name="description" content="Discover quality new and used vehicles at ValueDrive Motors. Browse our international vehicle inventory and apply for full payment or mortgage options.">
 <style>
-:root {
-  --black:#101114;
-  --dark:#191b20;
-  --silver:#c5c8ce;
-  --white:#fff;
-  --muted:#a7aab1;
-  --accent:#e5e7eb;
-  --line:#303239;
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--dark:#111827;--black:#080b12;--silver:#cbd5e1;--white:#fff;--muted:#94a3b8;--blue:#2563eb;--blue2:#1d4ed8;--green:#16a34a;--border:#263244;--card:#151e2d}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f4f5f6;
-  color:#17181b;
-  line-height:1.6;
-}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--black);color:var(--white);line-height:1.6}
 button,input,select,textarea{font:inherit}
-button,a{cursor:pointer}
-a{text-decoration:none;color:inherit}
-header{
-  background:var(--black);
-  color:white;
-  position:sticky;
-  top:0;
-  z-index:50;
-  border-bottom:1px solid #303239;
-}
-.nav{
-  max-width:1200px;
-  margin:auto;
-  padding:16px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-.logo{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-.logo span{color:#bfc3ca}
-.nav-links{display:flex;gap:25px;align-items:center}
-.nav-links a{font-size:14px;color:#e0e1e4}
-.nav-links a:hover{color:white}
-.admin-link{
-  border:1px solid #777b83;
-  padding:8px 15px;
-  border-radius:5px;
-}
-.menu-btn{
-  display:none;
-  background:none;
-  color:white;
-  border:0;
-  font-size:25px;
-}
-.hero{
-  background:
-  linear-gradient(90deg,rgba(8,9,12,.96),rgba(8,9,12,.65)),
-  url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1900&q=85") center/cover;
-  color:white;
-  min-height:520px;
-  display:flex;
-  align-items:center;
-}
-.hero-content{
-  max-width:1200px;
-  width:100%;
-  padding:75px 22px;
-  margin:auto;
-}
-.eyebrow{
-  color:#c5c8ce;
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:12px;
-  font-weight:bold;
-}
-.hero h1{
-  font-size:clamp(38px,6vw,68px);
-  line-height:1.08;
-  max-width:700px;
-  margin:18px 0;
-}
-.hero p{
-  color:#d3d5d9;
-  max-width:560px;
-  font-size:17px;
-}
-.primary-btn{
-  display:inline-block;
-  background:#e5e7eb;
-  color:#111216;
-  border:0;
-  border-radius:5px;
-  padding:14px 24px;
-  font-weight:bold;
-  margin-top:25px;
-}
-.primary-btn:hover{background:white}
-.secondary-btn{
-  display:inline-block;
-  border:1px solid #999da5;
-  color:white;
-  border-radius:5px;
-  padding:13px 22px;
-  margin:25px 0 0 10px;
-}
-.features{
-  background:#1a1c21;
-  color:white;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  max-width:100%;
-  padding:25px max(22px,calc((100% - 1156px)/2));
-  gap:20px;
-}
-.feature{text-align:center}
-.feature strong{display:block;font-size:15px}
-.feature span{font-size:12px;color:#aeb1b8}
-.section{
-  max-width:1200px;
-  margin:auto;
-  padding:65px 22px;
-}
-.section-heading{text-align:center;margin-bottom:32px}
-.section-heading h2{font-size:32px;color:#17181b}
-.section-heading p{color:#74777e;margin-top:7px}
-.filters{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:12px;
-  background:white;
-  padding:18px;
-  border:1px solid #e2e3e6;
-  border-radius:8px;
-  margin-bottom:28px;
-}
-.filters input,.filters select{
-  width:100%;
-  padding:12px;
-  border:1px solid #d6d8dc;
-  border-radius:5px;
-  background:white;
-  color:#202126;
-  min-width:0;
-}
-.vehicle-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.car-card{
-  background:white;
-  border:1px solid #e1e2e5;
-  border-radius:8px;
-  overflow:hidden;
-  transition:.2s;
-}
-.car-card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 10px 28px #00000012;
-}
-.car-image{height:220px;position:relative;background:#ddd}
-.car-image img{width:100%;height:100%;object-fit:cover;display:block}
-.car-tag{
-  position:absolute;
-  top:13px;left:13px;
-  background:#17181b;
-  color:white;
-  padding:5px 10px;
-  border-radius:3px;
-  font-size:11px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-.car-info{padding:19px}
-.car-info h3{font-size:19px;margin-bottom:5px}
-.car-price{font-size:22px;font-weight:800;margin:8px 0;color:#17181b}
-.car-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 15px;
-  color:#777a82;
-  font-size:12px;
-  padding:12px 0;
-  border-top:1px solid #eee;
-  border-bottom:1px solid #eee;
-}
-.car-location{font-size:12px;color:#777a82;margin-top:10px}
-.card-actions{display:flex;gap:9px;margin-top:15px}
-.card-actions button{
-  flex:1;
-  padding:11px 8px;
-  border-radius:4px;
-  font-weight:bold;
-  font-size:12px;
-}
-.details-btn{background:white;border:1px solid #b9bbc0;color:#222}
-.enquire-btn{background:#17181b;color:white;border:1px solid #17181b}
-.no-results{
-  display:none;
-  text-align:center;
-  padding:40px;
-  color:#777;
-  grid-column:1/-1;
-}
-.about{
-  background:#17181b;
-  color:white;
-}
-.about-inner{
-  max-width:1200px;
-  margin:auto;
-  padding:65px 22px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:45px;
-  align-items:center;
-}
-.about h2{font-size:34px;margin-bottom:15px}
-.about p{color:#c1c3c9;margin-bottom:12px}
-.about-image{
-  width:100%;
-  height:330px;
-  object-fit:cover;
-  border-radius:7px;
-}
-.markets{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:12px;
-  margin-top:25px;
-}
-.market{
-  background:white;
-  border:1px solid #ddd;
-  padding:12px 18px;
-  border-radius:5px;
-  font-size:14px;
-  font-weight:bold;
-}
-.notice{
-  background:#e9eaed;
-  padding:22px;
-  border-radius:7px;
-  text-align:center;
-  color:#44474e;
-  margin-top:25px;
-}
-footer{
-  background:#101114;
-  color:white;
-  padding:35px 22px;
-  text-align:center;
-}
-footer p{color:#aeb1b8;font-size:13px;margin-top:8px}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:#000b;
-  padding:20px;
-  overflow-y:auto;
-  align-items:center;
-  justify-content:center;
-}
-.modal.show{display:flex}
-.modal-box{
-  background:white;
-  color:#17181b;
-  width:100%;
-  max-width:600px;
-  border-radius:8px;
-  padding:25px;
-  position:relative;
-  margin:auto;
-}
-.close{
-  position:absolute;
-  top:12px;right:17px;
-  border:0;background:none;
-  font-size:28px;
-}
-.modal-box h2{margin:5px 35px 15px 0}
-.modal-box img{
-  width:100%;
-  max-height:260px;
-  object-fit:cover;
-  border-radius:5px;
-  margin:10px 0;
-}
-.modal-box p{margin:7px 0;color:#555}
-.form-group{margin:13px 0}
-.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
-.form-group input,.form-group select,.form-group textarea{
-  width:100%;
-  border:1px solid #d5d6da;
-  border-radius:4px;
-  padding:12px;
-  background:white;
-}
-.form-submit{
-  width:100%;
-  border:0;
-  border-radius:4px;
-  padding:13px;
-  background:#17181b;
-  color:white;
-  font-weight:bold;
-  margin-top:12px;
-}
-#formMessage{
-  display:none;
-  background:#edf3ed;
-  color:#24552b;
-  padding:15px;
-  margin-top:15px;
-  border-radius:5px;
-}
-@media(max-width:850px){
-  .vehicle-grid{grid-template-columns:repeat(2,1fr)}
-  .filters{grid-template-columns:1fr 1fr}
-  .about-inner{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .nav{padding:13px 17px}
-  .logo{font-size:19px}
-  .menu-btn{display:block}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:58px;left:0;right:0;
-    background:#101114;
-    padding:18px;
-    flex-direction:column;
-    align-items:stretch;
-  }
-  .nav-links.open{display:flex}
-  .hero{min-height:470px}
-  .hero-content{padding:55px 20px}
-  .hero h1{font-size:42px}
-  .features{grid-template-columns:1fr;padding:22px}
-  .vehicle-grid{grid-template-columns:1fr}
-  .filters{grid-template-columns:1fr}
-  .section{padding:45px 16px}
-  .section-heading h2{font-size:27px}
-  .car-image{height:230px}
-  .about-inner{padding:45px 18px}
-  .about h2{font-size:29px}
-  .about-image{height:240px}
-  .secondary-btn{margin-left:0}
-}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{background:#0d1420;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-size:22px;font-weight:900;letter-spacing:.5px}
+.brand span{color:#60a5fa}
+.navlinks{display:flex;gap:20px;align-items:center;font-size:14px;color:var(--silver)}
+.navlinks a:hover{color:#60a5fa}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{background:linear-gradient(110deg,rgba(5,10,20,.96),rgba(10,25,48,.82)),radial-gradient(circle at 80% 20%,#31527c,#101827);padding:85px 20px}
+.hero-inner{max-width:1200px;margin:auto}
+.eyebrow{color:#93c5fd;font-size:13px;text-transform:uppercase;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.08;max-width:750px;margin:14px 0}
+.hero p{max-width:650px;color:#cbd5e1;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:8px;padding:12px 18px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn-primary{background:var(--blue);color:white}
+.btn-secondary{background:#26364c;color:white;border:1px solid #43546c}
+.btn-full{background:#2563eb;color:white}
+.btn-mortgage{background:#15803d;color:white}
+.btn-small{padding:9px 12px;font-size:13px}
+.section{max-width:1200px;margin:auto;padding:55px 20px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:25px}
+.section-heading h2{font-size:30px;margin:0}
+.section-heading p{color:var(--muted);margin:5px 0}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#111a29;padding:16px;border:1px solid var(--border);border-radius:12px;margin-bottom:25px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;color:#cbd5e1;font-weight:bold}
+.field input,.field select,.field textarea{width:100%;background:#0b1220;border:1px solid #334155;border-radius:7px;color:white;padding:12px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#60a5fa}
+.field textarea{min-height:100px;resize:vertical}
+.inventory{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vehicle-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.vehicle-photo{height:215px;background:#0b1220;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vehicle-photo img{width:100%;height:100%;object-fit:cover}
+.no-photo{color:#64748b;font-size:14px}
+.vehicle-content{padding:17px}
+.vehicle-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.code{font-size:11px;color:#93c5fd;background:#1e3a5f;padding:5px 8px;border-radius:5px}
+.condition{font-size:11px;padding:5px 8px;border-radius:5px;background:#263244;color:#cbd5e1}
+.vehicle-card h3{font-size:20px;margin:12px 0 3px}
+.price{font-size:23px;font-weight:900;color:#93c5fd}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:15px 0;color:#cbd5e1;font-size:13px}
+.specs span{background:#0d1522;padding:7px 9px;border-radius:5px}
+.vehicle-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.vehicle-buttons button{font-size:12px;padding:11px 5px}
+.empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed #475569;border-radius:12px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info-card{background:#121c2b;border:1px solid var(--border);padding:22px;border-radius:12px}
+.info-card h3{margin:0 0 8px}
+.info-card p{color:var(--muted);margin:0}
+footer{background:#0d1420;border-top:1px solid var(--border);padding:25px 20px;text-align:center;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;overflow:auto;padding:25px 12px}
+.modal.show{display:block}
+.modal-box{max-width:760px;margin:20px auto;background:#121c2b;border:1px solid #334155;border-radius:14px;padding:24px;position:relative}
+.close{position:absolute;right:15px;top:12px;border:0;background:#263244;color:white;border-radius:6px;padding:7px 11px;font-size:18px}
+.modal-box h2{margin:0 40px 5px 0}
+.modal-sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.selected-car{display:flex;gap:15px;align-items:center;background:#0b1422;border:1px solid var(--border);padding:12px;border-radius:9px;margin:15px 0}
+.selected-car img{width:105px;height:75px;object-fit:cover;border-radius:6px}
+.selected-car strong{display:block}
+.selected-car small{color:#93c5fd}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-grid .wide{grid-column:1/-1}
+.notice{font-size:12px;color:#94a3b8;margin:15px 0}
+.success{display:none;background:#123522;border:1px solid #16834b;padding:18px;border-radius:9px;margin-top:15px}
+.error{display:none;background:#421c24;border:1px solid #a33;padding:12px;border-radius:8px;margin:12px 0;color:#fecaca}
+.loading{color:#93c5fd;text-align:center;padding:25px}
+@media(max-width:850px){.inventory{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}.info-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:#0d1420;padding:20px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.hero{padding:65px 18px}.inventory{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.section{padding:40px 16px}.vehicle-photo{height:220px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <nav class="nav">
-    <a class="logo" href="#">VALUE<span>DRIVE</span> MOTORS</a>
-    <button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#home" onclick="closeMenu()">Home</a>
-      <a href="#vehicles" onclick="closeMenu()">Our Vehicles</a>
-      <a href="#about" onclick="closeMenu()">About Us</a>
-      <a href="#markets" onclick="closeMenu()">Markets</a>
-      <a href="admin.html" class="admin-link">Admin</a>
-    </div>
-  </nav>
+<nav class="nav">
+<a class="brand" href="#">VALUE<span>DRIVE</span> MOTORS</a>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+<div class="navlinks" id="navlinks">
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#vehicles" onclick="closeMenu()">Our Vehicles</a>
+<a href="#how" onclick="closeMenu()">How It Works</a>
+<a href="#about" onclick="closeMenu()">About Us</a>
+</div>
+</nav>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">Drive with confidence</div>
-    <h1>Quality Cars.<br>Affordable Prices.</h1>
-    <p>
-      Discover a smarter way to find your next vehicle.
-      Explore quality new and used cars at ValueDrive Motors.
-    </p>
-    <a href="#vehicles" class="primary-btn">Explore Our Vehicles</a>
-    <a href="#about" class="secondary-btn">Discover ValueDrive</a>
-  </div>
-</section>
-
-<section class="features">
-  <div class="feature">
-    <strong>Quality Vehicles</strong>
-    <span>New and used vehicle options</span>
-  </div>
-  <div class="feature">
-    <strong>Competitive Prices</strong>
-    <span>Value-focused vehicle selection</span>
-  </div>
-  <div class="feature">
-    <strong>International Reach</strong>
-    <span>Serving customers across markets</span>
-  </div>
+<div class="hero-inner">
+<div class="eyebrow">Your trusted international car marketplace</div>
+<h1>Find Your Next Car at a Price You'll Love.</h1>
+<p>Explore quality new and used vehicles at ValueDrive Motors. Browse our available inventory and choose the payment option that works for you.</p>
+<div class="actions">
+<a href="#vehicles" class="btn btn-primary">Explore Our Vehicles</a>
+<a href="#how" class="btn btn-secondary">How It Works</a>
+</div>
+</div>
 </section>
 
 <section class="section" id="vehicles">
-  <div class="section-heading">
-    <div class="eyebrow" style="color:#777">Find your next vehicle</div>
-    <h2>Explore Our Vehicles</h2>
-    <p>Browse our selection of new and used cars.</p>
-  </div>
+<div class="section-heading">
+<div>
+<div class="eyebrow">Explore our collection</div>
+<h2>Available Vehicles</h2>
+<p>Find a vehicle that matches your needs and budget.</p>
+</div>
+</div>
 
-  <div class="filters">
-    <input id="searchInput" type="search" placeholder="Search make or model..." oninput="filterCars()">
-    <select id="conditionFilter" onchange="filterCars()">
-      <option value="">All Conditions</option>
-      <option value="New">New</option>
-      <option value="Used">Used</option>
-    </select>
-    <select id="typeFilter" onchange="filterCars()">
-      <option value="">All Vehicle Types</option>
-      <option value="SUV">SUV</option>
-      <option value="Sedan">Sedan</option>
-      <option value="Luxury">Luxury</option>
-      <option value="Truck">Truck</option>
-      <option value="Electric">Electric</option>
-    </select>
-    <select id="sortFilter" onchange="filterCars()">
-      <option value="">Sort Vehicles</option>
-      <option value="low">Price: Low to High</option>
-      <option value="high">Price: High to Low</option>
-    </select>
-  </div>
+<div class="filters">
+<div class="field">
+<label for="search">Search vehicles</label>
+<input id="search" placeholder="Make or model..." oninput="renderVehicles()">
+</div>
+<div class="field">
+<label for="conditionFilter">Condition</label>
+<select id="conditionFilter" onchange="renderVehicles()">
+<option value="">All conditions</option>
+<option>New</option>
+<option>Used</option>
+</select>
+</div>
+<div class="field">
+<label for="bodyFilter">Vehicle type</label>
+<select id="bodyFilter" onchange="renderVehicles()">
+<option value="">All types</option>
+<option>SUV</option>
+<option>Sedan</option>
+<option>Coupe</option>
+<option>Hatchback</option>
+<option>Truck</option>
+<option>Pickup</option>
+<option>Van</option>
+<option>Luxury</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label for="sortFilter">Sort by</label>
+<select id="sortFilter" onchange="renderVehicles()">
+<option value="newest">Newest listings</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="year">Newest year</option>
+</select>
+</div>
+</div>
 
-  <div class="vehicle-grid" id="vehicleGrid">
-
-    <article class="car-card" data-name="Toyota Camry" data-condition="Used" data-type="Sedan" data-price="14500">
-      <div class="car-image">
-        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85" alt="Toyota sedan" loading="lazy">
-        <span class="car-tag">Used</span>
-      </div>
-      <div class="car-info">
-        <h3>Toyota Camry</h3>
-        <p>Comfortable and dependable everyday driving.</p>
-        <div class="car-price">Price on enquiry</div>
-        <div class="car-meta"><span>Automatic</span><span>Petrol</span><span>Sedan</span></div>
-        <p class="car-location">Availability: Confirm with our team</p>
-        <div class="card-actions">
-          <button class="details-btn" onclick="showDetails('Toyota Camry','Used','Sedan','Automatic','Petrol','Comfortable and dependable everyday driving.','https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85')">View Details</button>
-          <button class="enquire-btn" onclick="openEnquiry('Toyota Camry')">Choose Car</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="car-card" data-name="Mercedes-Benz C-Class" data-condition="Used" data-type="Luxury" data-price="22000">
-      <div class="car-image">
-        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85" alt="Mercedes-Benz" loading="lazy">
-        <span class="car-tag">Used</span>
-      </div>
-      <div class="car-info">
-        <h3>Mercedes-Benz C-Class</h3>
-        <p>Elegant styling with a premium driving experience.</p>
-        <div class="car-price">Price on enquiry</div>
-        <div class="car-meta"><span>Automatic</span><span>Petrol</span><span>Luxury</span></div>
-        <p class="car-location">Availability: Confirm with our team</p>
-        <div class="card-actions">
-          <button class="details-btn" onclick="showDetails('Mercedes-Benz C-Class','Used','Luxury','Automatic','Petrol','Elegant styling with a premium driving experience.','https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85')">View Details</button>
-          <button class="enquire-btn" onclick="openEnquiry('Mercedes-Benz C-Class')">Choose Car</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="car-card" data-name="BMW 5 Series" data-condition="Used" data-type="Luxury" data-price="25000">
-      <div class="car-image">
-        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85" alt="BMW vehicle" loading="lazy">
-        <span class="car-tag">Used</span>
-      </div>
-      <div class="car-info">
-        <h3>BMW 5 Series</h3>
-        <p>Refined performance and sophisticated design.</p>
-        <div class="car-price">Price on enquiry</div>
-        <div class="car-meta"><span>Automatic</span><span>Petrol</span><span>Luxury</span></div>
-        <p class="car-location">Availability: Confirm with our team</p>
-        <div class="card-actions">
-          <button class="details-btn" onclick="showDetails('BMW 5 Series','Used','Luxury','Automatic','Petrol','Refined performance and sophisticated design.','https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=85')">View Details</button>
-          <button class="enquire-btn" onclick="openEnquiry('BMW 5 Series')">Choose Car</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="car-card" data-name="Range Rover Sport" data-condition="Used" data-type="SUV" data-price="35000">
-      <div class="car-image">
-        <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85" alt="Luxury SUV" loading="lazy">
-        <span class="car-tag">Used</span>
-      </div>
-      <div class="car-info">
-        <h3>Range Rover Sport</h3>
-        <p>Luxury, comfort and confident road presence.</p>
-        <div class="car-price">Price on enquiry</div>
-        <div class="car-meta"><span>Automatic</span><span>Diesel</span><span>SUV</span></div>
-        <p class="car-location">Availability: Confirm with our team</p>
-        <div class="card-actions">
-          <button class="details-btn" onclick="showDetails('Range Rover Sport','Used','SUV','Automatic','Diesel','Luxury, comfort and confident road presence.','https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85')">View Details</button>
-          <button class="enquire-btn" onclick="openEnquiry('Range Rover Sport')">Choose Car</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="car-card" data-name="Tesla Model 3" data-condition="New" data-type="Electric" data-price="32000">
-      <div class="car-image">
-        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=85" alt="Electric vehicle" loading="lazy">
-        <span class="car-tag">New</span>
-      </div>
-      <div class="car-info">
-        <h3>Tesla Model 3</h3>
-        <p>Modern electric mobility and clean design.</p>
-        <div class="car-price">Price on enquiry</div>
-        <div class="car-meta"><span>Automatic</span><span>Electric</span><span>Sedan</span></div>
-        <p class="car-location">Availability: Confirm with our team</p>
-        <div class="card-actions">
-          <button class="details-btn" onclick="showDetails('Tesla Model 3','New','Electric','Automatic','Electric','Modern electric mobility and clean design.','https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=85')">View Details</button>
-          <button class="enquire-btn" onclick="openEnquiry('Tesla Model 3')">Choose Car</button>
-        </div>
-      </div>
-    </article>
-
-    <article class="car-card" data-name="Toyota SUV" data-condition="New" data-type="SUV" data-price="28000">
-      <div class="car-image">
-        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="SUV vehicle" loading="lazy">
-        <span class="car-tag">New</span>
-      </div>
-      <div class="car-info">
-        <h3>Toyota SUV</h3>
-        <p>Practical space and versatility for everyday journeys.</p>
-        <div class="car-price">Price on enquiry</div>
-        <div class="car-meta"><span>Automatic</span><span>Petrol</span><span>SUV</span></div>
-        <p class="car-location">Availability: Confirm with our team</p>
-        <div class="card-actions">
-          <button class="details-btn" onclick="showDetails('Toyota SUV','New','SUV','Automatic','Petrol','Practical space and versatility for everyday journeys.','https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85')">View Details</button>
-          <button class="enquire-btn" onclick="openEnquiry('Toyota SUV')">Choose Car</button>
-        </div>
-      </div>
-    </article>
-
-    <div class="no-results" id="noResults">No matching vehicles found. Try another search.</div>
-  </div>
-
-  <div class="notice">
-    <strong>Important:</strong> Vehicles displayed here are sample listings for demonstration.
-    Actual vehicle availability, condition, specifications and prices must be confirmed with ValueDrive Motors.
-  </div>
+<div id="inventory" class="inventory">
+<div class="loading">Loading available vehicles...</div>
+</div>
 </section>
 
-<section class="about" id="about">
-  <div class="about-inner">
-    <div>
-      <div class="eyebrow">About ValueDrive Motors</div>
-      <h2>Making Quality Cars More Accessible</h2>
-      <p>
-        ValueDrive Motors is focused on helping customers discover
-        quality vehicles at competitive prices.
-      </p>
-      <p>
-        Whether you are looking for a reliable everyday car, a family SUV
-        or a luxury vehicle, our goal is to make your vehicle search
-        straightforward and convenient.
-      </p>
-      <a href="#vehicles" class="primary-btn">Browse Vehicles</a>
-    </div>
-    <img class="about-image" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Premium sports car">
-  </div>
+<section class="section" id="how">
+<div class="section-heading">
+<div>
+<div class="eyebrow">Simple and straightforward</div>
+<h2>How It Works</h2>
+<p>Getting started with ValueDrive Motors is easy.</p>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-card"><h3>01. Choose Your Vehicle</h3><p>Browse our available vehicles and select the car that suits your needs.</p></div>
+<div class="info-card"><h3>02. Select Payment Option</h3><p>Choose Full Payment or Mortgage and submit your application with your contact and delivery details.</p></div>
+<div class="info-card"><h3>03. Application Review</h3><p>Our team will review your application and contact you to discuss availability and next steps.</p></div>
+<div class="info-card"><h3>04. Confirm Details</h3><p>Discuss the vehicle, payment arrangements and delivery requirements with our team.</p></div>
+<div class="info-card"><h3>05. Verified Instructions</h3><p>Receive and verify official instructions directly from ValueDrive Motors before making any payment.</p></div>
+<div class="info-card"><h3>06. Delivery Coordination</h3><p>Once arrangements are confirmed, our team will coordinate the vehicle delivery process with you.</p></div>
+</div>
 </section>
 
-<section class="section" id="markets">
-  <div class="section-heading">
-    <div class="eyebrow" style="color:#777">Our international reach</div>
-    <h2>Markets We Aim to Serve</h2>
-    <p>Our website is designed with international customers in mind.</p>
-  </div>
-  <div class="markets">
-    <span class="market">United States</span>
-    <span class="market">United Kingdom</span>
-    <span class="market">Canada</span>
-    <span class="market">Germany</span>
-    <span class="market">France</span>
-    <span class="market">Netherlands</span>
-    <span class="market">Italy</span>
-    <span class="market">Dubai, UAE</span>
-  </div>
+<section class="section" id="about">
+<div class="section-heading">
+<div>
+<div class="eyebrow">About ValueDrive Motors</div>
+<h2>Driving Value. Delivering Confidence.</h2>
+<p>We aim to make finding and applying for your next vehicle straightforward.</p>
+</div>
+</div>
+<div class="info-card">
+<p>ValueDrive Motors provides an online platform to explore new and used vehicles. Our application process allows customers to express interest in a particular vehicle and select their preferred payment option. All applications are subject to availability and company review. A submitted application is not a financing approval, purchase contract or payment instruction.</p>
+</div>
 </section>
 </main>
 
 <footer>
-  <div class="logo">VALUE<span>DRIVE</span> MOTORS</div>
-  <p>Quality Cars. Affordable Prices.</p>
-  <p>© <span id="year"></span> ValueDrive Motors. All rights reserved.</p>
+<strong>VALUE<span style="color:#60a5fa">DRIVE</span> MOTORS</strong>
+<p>Quality vehicles. Clear choices. Better value.</p>
+<p>© <span id="year"></span> ValueDrive Motors. All rights reserved.</p>
 </footer>
 
-<!-- Vehicle details modal -->
-<div class="modal" id="detailsModal" onclick="outsideClose(event,'detailsModal')">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('detailsModal')">×</button>
-    <h2 id="detailTitle">Vehicle Details</h2>
-    <img id="detailImage" src="" alt="Selected vehicle">
-    <p id="detailDescription"></p>
-    <p><strong>Condition:</strong> <span id="detailCondition"></span></p>
-    <p><strong>Vehicle type:</strong> <span id="detailType"></span></p>
-    <p><strong>Transmission:</strong> <span id="detailTransmission"></span></p>
-    <p><strong>Fuel:</strong> <span id="detailFuel"></span></p>
-    <button class="form-submit" onclick="openEnquiryFromDetails()">Enquire About This Vehicle</button>
-  </div>
+<div class="modal" id="applicationModal">
+<div class="modal-box">
+<button class="close" onclick="closeApplication()" aria-label="Close">×</button>
+<h2>Vehicle Application</h2>
+<p class="modal-sub">Complete the form below to express interest in this vehicle.</p>
+<div id="formError" class="error"></div>
+<div class="selected-car" id="selectedCar"></div>
+
+<form id="applicationForm">
+<input type="hidden" id="vehicle_id" name="vehicle_id">
+<div class="form-grid">
+<div class="field">
+<label for="name">Full Name *</label>
+<input id="name" name="name" required autocomplete="name">
 </div>
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" name="email" type="email" autocomplete="email">
+</div>
+<div class="field">
+<label for="phone">Phone Number *</label>
+<input id="phone" name="phone" required autocomplete="tel">
+</div>
+<div class="field">
+<label for="destination_country">Destination Country *</label>
+<select id="destination_country" name="destination_country" required>
+<option value="">Select country</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Germany</option>
+<option>France</option>
+<option>Netherlands</option>
+<option>Italy</option>
+<option>United Arab Emirates</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field wide">
+<label for="address">Full Shipping Address *</label>
+<input id="address" name="address" required autocomplete="street-address">
+</div>
+<div class="field">
+<label for="city">City *</label>
+<input id="city" name="city" required autocomplete="address-level2">
+</div>
+<div class="field">
+<label for="state">State / Province</label>
+<input id="state" name="state" autocomplete="address-level1">
+</div>
+<div class="field">
+<label for="postal_code">Postal Code</label>
+<input id="postal_code" name="postal_code" autocomplete="postal-code">
+</div>
+<div class="field">
+<label for="payment_method">Preferred Payment Method *</label>
+<select id="payment_method" name="payment_method" required>
+<option value="">Select payment method</option>
+<option value="Full Payment">Full Payment</option>
+<option value="Mortgage">Mortgage</option>
+</select>
+</div>
+<div class="field wide">
+<label for="message">Additional Message</label>
+<textarea id="message" name="message" placeholder="Tell us anything else we should know..."></textarea>
+</div>
+</div>
+<p class="notice">Submitting this application does not guarantee vehicle availability, financing approval or a completed purchase. Please wait for verified instructions from ValueDrive Motors before making any payment.</p>
+<button type="submit" class="btn btn-primary" id="submitButton" style="width:100%">Submit Vehicle Application</button>
+</form>
 
-<!-- Enquiry modal -->
-<div class="modal" id="enquiryModal" onclick="outsideClose(event,'enquiryModal')">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('enquiryModal')">×</button>
-    <h2>Vehicle Enquiry</h2>
-    <p>Tell us which vehicle you are interested in.</p>
-
-    <form id="enquiryForm">
-      <div class="form-group">
-        <label for="selectedCar">Selected vehicle</label>
-        <input id="selectedCar" name="vehicle" readonly required>
-      </div>
-      <div class="form-group">
-        <label for="customerName">Full name</label>
-        <input id="customerName" name="name" required placeholder="Enter your full name">
-      </div>
-      <div class="form-group">
-        <label for="customerEmail">Email address</label>
-        <input id="customerEmail" name="email" type="email" required placeholder="Enter your email">
-      </div>
-      <div class="form-group">
-        <label for="customerCountry">Country</label>
-        <select id="customerCountry" name="country" required>
-          <option value="">Select your country</option>
-          <option>United States</option>
-          <option>United Kingdom</option>
-          <option>Canada</option>
-          <option>Germany</option>
-          <option>France</option>
-          <option>Netherlands</option>
-          <option>Italy</option>
-          <option>United Arab Emirates</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="customerMessage">Your message</label>
-        <textarea id="customerMessage" name="message" rows="4" placeholder="Tell us what you would like to know"></textarea>
-      </div>
-      <button type="submit" class="form-submit">Prepare My Enquiry</button>
-    </form>
-
-    <div id="formMessage">
-      Your enquiry details have been prepared. You can copy the message below and send it to ValueDrive Motors when the official contact channel is available.
-      <textarea id="enquiryCopy" rows="6" style="width:100%;margin-top:12px;padding:10px"></textarea>
-      <button class="form-submit" type="button" onclick="copyEnquiry()">Copy Enquiry</button>
-    </div>
-  </div>
+<div class="success" id="successMessage">
+<h3>Application received!</h3>
+<p>Your application reference is:</p>
+<h2 id="applicationReference"></h2>
+<p>Our team will review your application and contact you about the next steps. Please do not send payment until you have received and verified official payment instructions.</p>
+<button class="btn btn-secondary" onclick="closeApplication()">Close</button>
+</div>
+</div>
 </div>
 
 <script>
-let currentVehicle = "";
+let vehicles = [];
+let selectedVehicle = null;
 
 function toggleMenu(){
-  document.getElementById("navLinks").classList.toggle("open");
+ document.getElementById("navlinks").classList.toggle("open");
 }
 function closeMenu(){
-  document.getElementById("navLinks").classList.remove("open");
+ document.getElementById("navlinks").classList.remove("open");
 }
-function closeModal(id){
-  document.getElementById(id).classList.remove("show");
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
-function outsideClose(event,id){
-  if(event.target.id===id) closeModal(id);
+function money(value,currency){
+ const amount = Number(value || 0);
+ const code = currency || "USD";
+ try{
+  return new Intl.NumberFormat(undefined,{style:"currency",currency:code,maximumFractionDigits:0}).format(amount);
+ }catch{
+  return code+" "+amount.toLocaleString();
+ }
+}
+function photoUrl(vehicle){
+ const photo = vehicle.photos && vehicle.photos.length ? vehicle.photos[0].url : "";
+ if(!photo) return "";
+ if(photo.startsWith("http")) return photo;
+ return photo;
+}
+function renderVehicles(){
+ const container = document.getElementById("inventory");
+ const search = document.getElementById("search").value.trim().toLowerCase();
+ const condition = document.getElementById("conditionFilter").value;
+ const body = document.getElementById("bodyFilter").value;
+ const sort = document.getElementById("sortFilter").value;
+
+ let list = vehicles.filter(v=>{
+  const text = `${v.make||""} ${v.model||""} ${v.year||""} ${v.vehicle_code||""}`.toLowerCase();
+  return (!search || text.includes(search)) &&
+   (!condition || v.condition===condition) &&
+   (!body || (v.body||"").toLowerCase()===body.toLowerCase());
+ });
+
+ if(sort==="low") list.sort((a,b)=>Number(a.price)-Number(b.price));
+ if(sort==="high") list.sort((a,b)=>Number(b.price)-Number(a.price));
+ if(sort==="year") list.sort((a,b)=>Number(b.year)-Number(a.year));
+
+ if(!list.length){
+  container.innerHTML='<div class="empty">No matching vehicles are currently available. Please check back soon.</div>';
+  return;
+ }
+
+ container.innerHTML = list.map(v=>{
+  const image = photoUrl(v);
+  const title = `${v.year||""} ${v.make||""} ${v.model||""}`.trim();
+  const specs = [
+   ["Condition",v.condition||"Not specified"],
+   ["Mileage",v.mileage||"Not specified"],
+   ["Transmission",v.transmission||"Not specified"],
+   ["Fuel",v.fuel||"Not specified"],
+   ["Body",v.body||"Not specified"],
+   ["Colour",v.colour||"Not specified"]
+  ];
+  return `
+  <article class="vehicle-card">
+   <div class="vehicle-photo">
+    ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy">` : `<span class="no-photo">Vehicle photo coming soon</span>`}
+   </div>
+   <div class="vehicle-content">
+    <div class="vehicle-top">
+     <span class="code">${escapeHTML(v.vehicle_code||"ValueDrive")}</span>
+     <span class="condition">${escapeHTML(v.condition||"Vehicle")}</span>
+    </div>
+    <h3>${escapeHTML(title)}</h3>
+    <div class="price">${money(v.price,v.currency)}</div>
+    <div class="specs">${specs.map(s=>`<span><strong>${escapeHTML(s[0])}:</strong> ${escapeHTML(s[1])}</span>`).join("")}</div>
+    <p style="color:#94a3b8;font-size:13px">${escapeHTML(v.description||"Contact our team for further vehicle information.")}</p>
+    <div class="vehicle-buttons">
+     <button class="btn btn-full" onclick="openApplication('${escapeHTML(v.id)}','Full Payment')">Full Payment</button>
+     <button class="btn btn-mortgage" onclick="openApplication('${escapeHTML(v.id)}','Mortgage')">Mortgage</button>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
 }
 
-function showDetails(name,condition,type,transmission,fuel,description,image){
-  currentVehicle=name;
-  document.getElementById("detailTitle").textContent=name;
-  document.getElementById("detailImage").src=image;
-  document.getElementById("detailDescription").textContent=description;
-  document.getElementById("detailCondition").textContent=condition;
-  document.getElementById("detailType").textContent=type;
-  document.getElementById("detailTransmission").textContent=transmission;
-  document.getElementById("detailFuel").textContent=fuel;
-  document.getElementById("detailsModal").classList.add("show");
-}
-function openEnquiry(name){
-  currentVehicle=name;
-  document.getElementById("selectedCar").value=name;
-  document.getElementById("formMessage").style.display="none";
-  document.getElementById("enquiryModal").classList.add("show");
-}
-function openEnquiryFromDetails(){
-  closeModal("detailsModal");
-  openEnquiry(currentVehicle);
+async function loadVehicles(){
+ const container = document.getElementById("inventory");
+ try{
+  const response = await fetch("/api/vehicles");
+  const data = await response.json();
+  if(!response.ok || !data.success) throw new Error(data.message||"Could not load vehicles.");
+  vehicles = data.vehicles || [];
+  renderVehicles();
+ }catch(err){
+  container.innerHTML = `<div class="empty">We couldn't load the vehicle inventory right now. Please refresh the page shortly.</div>`;
+  console.error(err);
+ }
 }
 
-function filterCars(){
-  const search=document.getElementById("searchInput").value.toLowerCase();
-  const condition=document.getElementById("conditionFilter").value;
-  const type=document.getElementById("typeFilter").value;
-  const sort=document.getElementById("sortFilter").value;
-  const grid=document.getElementById("vehicleGrid");
-  const cards=Array.from(grid.querySelectorAll(".car-card"));
+function openApplication(id,payment){
+ selectedVehicle = vehicles.find(v=>String(v.id)===String(id));
+ if(!selectedVehicle) return alert("This vehicle is no longer available. Please refresh the page.");
+ const v = selectedVehicle;
+ const image = photoUrl(v);
+ const title = `${v.year||""} ${v.make||""} ${v.model||""}`.trim();
+ document.getElementById("vehicle_id").value = v.id;
+ document.getElementById("payment_method").value = payment;
+ document.getElementById("selectedCar").innerHTML = `
+  ${image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}">`:""}
+  <div><strong>${escapeHTML(title)}</strong>
+  <small>${escapeHTML(v.vehicle_code||"")}</small>
+  <div>${money(v.price,v.currency)}</div>
+  <div style="font-size:12px;color:#94a3b8">${escapeHTML(v.condition||"")} · ${escapeHTML(v.mileage||"Mileage not listed")}</div></div>`;
+ document.getElementById("applicationForm").style.display="block";
+ document.getElementById("successMessage").style.display="none";
+ document.getElementById("formError").style.display="none";
+ document.getElementById("applicationModal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
 
-  cards.forEach(card=>{
-    const matchesName=card.dataset.name.toLowerCase().includes(search);
-    const matchesCondition=!condition||card.dataset.condition===condition;
-    const matchesType=!type||card.dataset.type===type;
-    card.style.display=matchesName&&matchesCondition&&matchesType?"":"none";
+function closeApplication(){
+ document.getElementById("applicationModal").classList.remove("show");
+ document.body.style.overflow="";
+}
+
+document.getElementById("applicationForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ if(!selectedVehicle) return;
+ const button = document.getElementById("submitButton");
+ const errorBox = document.getElementById("formError");
+ button.disabled = true;
+ button.textContent = "Submitting...";
+ errorBox.style.display="none";
+
+ const form = new FormData(this);
+ const payload = Object.fromEntries(form.entries());
+
+ try{
+  const response = await fetch("/api/enquiries",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
   });
-
-  const visible=cards.filter(card=>card.style.display!=="none");
-  if(sort==="low"){
-    visible.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));
-  }else if(sort==="high"){
-    visible.sort((a,b)=>Number(b.dataset.price)-Number(a.dataset.price));
-  }
-  visible.forEach(card=>grid.insertBefore(card,document.getElementById("noResults")));
-  document.getElementById("noResults").style.display=visible.length?"none":"block";
-}
-
-document.getElementById("enquiryForm").addEventListener("submit",function(event){
-  event.preventDefault();
-  const data=new FormData(this);
-  const message=
-`VALUEDRIVE MOTORS - VEHICLE ENQUIRY
-
-Vehicle: ${data.get("vehicle")}
-Customer: ${data.get("name")}
-Email: ${data.get("email")}
-Country: ${data.get("country")}
-
-Message:
-${data.get("message")||"I would like more information about this vehicle."}`;
-
-  document.getElementById("enquiryCopy").value=message;
-  document.getElementById("formMessage").style.display="block";
+  const data = await response.json();
+  if(!response.ok || !data.success) throw new Error(data.message||"Unable to submit your application.");
+  document.getElementById("applicationForm").style.display="none";
+  document.getElementById("applicationReference").textContent=data.reference;
+  document.getElementById("successMessage").style.display="block";
+ }catch(err){
+  errorBox.textContent=err.message;
+  errorBox.style.display="block";
+ }finally{
+  button.disabled=false;
+  button.textContent="Submit Vehicle Application";
+ }
 });
 
-function copyEnquiry(){
-  const box=document.getElementById("enquiryCopy");
-  box.select();
-  box.setSelectionRange(0,99999);
-  if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(box.value).then(()=>{
-      alert("Enquiry copied successfully.");
-    }).catch(()=>alert("Please copy the selected enquiry text."));
-  }else{
-    try{
-      document.execCommand("copy");
-      alert("Enquiry copied successfully.");
-    }catch(e){
-      alert("Please copy the selected enquiry text.");
-    }
-  }
-}
+document.getElementById("applicationModal").addEventListener("click",function(event){
+ if(event.target===this) closeApplication();
+});
 document.getElementById("year").textContent=new Date().getFullYear();
+loadVehicles();
 </script>
-
 </body>
 </html>
