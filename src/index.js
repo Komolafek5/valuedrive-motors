@@ -1,4 +1,3 @@
-
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
@@ -24,95 +23,176 @@ const uid = () => crypto.randomUUID();
 const validStatuses = ["Available", "Sold"];
 const validConditions = ["New", "Used"];
 
+const enquiryStatuses = [
+  "New",
+  "Contacted",
+  "Approved",
+  "In Progress",
+  "Completed",
+  "Declined"
+];
+
+async function ensureColumn(db, table, column, definition) {
+  const info = await db.prepare(
+    `PRAGMA table_info(${table})`
+  ).all();
+
+  if (!(info.results || []).some(row => row.name === column)) {
+    await db.prepare(
+      `ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`
+    ).run();
+  }
+}
+
 async function initializeDB(db) {
   await db.batch([
-    db.prepare(`CREATE TABLE IF NOT EXISTS vehicles (
-      id TEXT PRIMARY KEY,
-      make TEXT NOT NULL,
-      model TEXT NOT NULL,
-      year INTEGER,
-      price REAL NOT NULL,
-      condition TEXT NOT NULL DEFAULT 'Used',
-      body TEXT,
-      transmission TEXT,
-      fuel TEXT,
-      mileage TEXT,
-      colour TEXT,
-      location TEXT,
-      status TEXT NOT NULL DEFAULT 'Available',
-      description TEXT,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-      updated_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS vehicles (
+        id TEXT PRIMARY KEY,
+        vehicle_code TEXT,
+        make TEXT NOT NULL,
+        model TEXT NOT NULL,
+        year INTEGER,
+        price REAL NOT NULL,
+        currency TEXT NOT NULL DEFAULT 'USD',
+        condition TEXT NOT NULL DEFAULT 'Used',
+        body TEXT,
+        transmission TEXT,
+        fuel TEXT,
+        mileage TEXT,
+        colour TEXT,
+        location TEXT,
+        status TEXT NOT NULL DEFAULT 'Available',
+        description TEXT,
+        vin TEXT,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    `),
 
-    db.prepare(`CREATE TABLE IF NOT EXISTS vehicle_images (
-      id TEXT PRIMARY KEY,
-      vehicle_id TEXT NOT NULL,
-      image_key TEXT NOT NULL,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )`),
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS vehicle_images (
+        id TEXT PRIMARY KEY,
+        vehicle_id TEXT NOT NULL,
+        image_key TEXT NOT NULL,
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    `),
 
-    db.prepare(`CREATE TABLE IF NOT EXISTS enquiries (
-      id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      email TEXT,
-      phone TEXT,
-      country TEXT,
-      vehicle_id TEXT,
-      vehicle TEXT,
-      message TEXT,
-      status TEXT DEFAULT 'New',
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )`)
+    db.prepare(`
+      CREATE TABLE IF NOT EXISTS enquiries (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        email TEXT,
+        phone TEXT NOT NULL,
+        country TEXT,
+        vehicle_id TEXT,
+        vehicle TEXT,
+        message TEXT,
+        status TEXT DEFAULT 'New',
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+      )
+    `)
   ]);
+
+  await ensureColumn(db, "vehicles", "vehicle_code", "TEXT");
+  await ensureColumn(db, "vehicles", "currency", "TEXT NOT NULL DEFAULT 'USD'");
+  await ensureColumn(db, "vehicles", "vin", "TEXT");
+
+  const enquiryColumns = {
+    address: "TEXT",
+    city: "TEXT",
+    state: "TEXT",
+    postal_code: "TEXT",
+    destination_country: "TEXT",
+    payment_method: "TEXT",
+    vehicle_code: "TEXT",
+    vehicle_year: "INTEGER",
+    vehicle_make: "TEXT",
+    vehicle_model: "TEXT",
+    vehicle_price: "REAL",
+    vehicle_currency: "TEXT",
+    vehicle_condition: "TEXT",
+    vehicle_mileage: "TEXT",
+    vehicle_transmission: "TEXT",
+    vehicle_fuel: "TEXT",
+    vehicle_body: "TEXT",
+    vehicle_colour: "TEXT"
+  };
+
+  for (const [column, definition] of Object.entries(enquiryColumns)) {
+    await ensureColumn(db, "enquiries", column, definition);
+  }
+
+  const missing = await db.prepare(`
+    SELECT id FROM vehicles
+    WHERE vehicle_code IS NULL OR vehicle_code=''
+    ORDER BY created_at ASC
+  `).all();
+
+  for (const row of missing.results || []) {
+    const seq = await db.prepare(`
+      SELECT COUNT(*) AS n FROM vehicles
+      WHERE vehicle_code IS NOT NULL AND vehicle_code<>''
+    `).first();
+
+    const code = `VDM-${String((seq?.n || 0) + 1).padStart(5, "0")}`;
+
+    await db.prepare(
+      "UPDATE vehicles SET vehicle_code=? WHERE id=?"
+    ).bind(code, row.id).run();
+  }
+
+  await db.prepare(`
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_vehicles_vehicle_code
+    ON vehicles(vehicle_code)
+  `).run();
 }
 
 function authorized(request, env) {
-  const header = request.headers.get("Authorization") || "";
-
   return !!env.ADMIN_TOKEN &&
-    header === "Bearer " + env.ADMIN_TOKEN;
+    request.headers.get("Authorization") === "Bearer " + env.ADMIN_TOKEN;
 }
 
 function requireAdmin(request, env) {
-  if (!authorized(request, env)) {
-    return error("Unauthorized. Please log in.", 401);
-  }
-
-  return null;
+  return authorized(request, env)
+    ? null
+    : error("Unauthorized. Please log in.", 401);
 }
 
 async function getImages(db, vehicleId) {
-  const result = await db.prepare(
-    "SELECT id,image_key FROM vehicle_images WHERE vehicle_id=?"
-  ).bind(vehicleId).all();
+  const result = await db.prepare(`
+    SELECT id, image_key FROM vehicle_images
+    WHERE vehicle_id=?
+  `).bind(vehicleId).all();
 
-  return (result.results || []).map(image => ({
-    id: image.id,
-    url: "/images/" + encodeURIComponent(image.image_key)
+  return (result.results || []).map(x => ({
+    id: x.id,
+    url: "/images/" + encodeURIComponent(x.image_key)
   }));
 }
 
 async function getVehicle(db, id) {
-  const vehicle = await db.prepare(
-    "SELECT * FROM vehicles WHERE id=?"
-  ).bind(id).first();
+  const vehicle = await db.prepare(`
+    SELECT * FROM vehicles
+    WHERE id=? OR vehicle_code=?
+  `).bind(id, id).first();
 
   if (!vehicle) return null;
 
-  vehicle.photos = await getImages(db, id);
+  vehicle.photos = await getImages(db, vehicle.id);
 
   return vehicle;
 }
 
 async function listVehicles(db, includeSold = false) {
-  const query = includeSold
+  const sql = includeSold
     ? "SELECT * FROM vehicles ORDER BY created_at DESC"
     : "SELECT * FROM vehicles WHERE status='Available' ORDER BY created_at DESC";
 
-  const result = await db.prepare(query).all();
+  const result = await db.prepare(sql).all();
 
-  return await Promise.all(
+  return Promise.all(
     (result.results || []).map(async vehicle => ({
       ...vehicle,
       photos: await getImages(db, vehicle.id)
@@ -120,9 +200,25 @@ async function listVehicles(db, includeSold = false) {
   );
 }
 
+async function nextVehicleCode(db) {
+  const row = await db.prepare(`
+    SELECT MAX(CAST(SUBSTR(vehicle_code,5) AS INTEGER)) AS n
+    FROM vehicles
+    WHERE vehicle_code LIKE 'VDM-%'
+  `).first();
+
+  return `VDM-${String((Number(row?.n) || 0) + 1).padStart(5, "0")}`;
+}
+
 async function createVehicle(body, db) {
-  if (!body.make || !body.model || body.price === undefined) {
-    return error("Make, model and price are required.");
+  if (
+    !body.make ||
+    !body.model ||
+    body.price === undefined ||
+    !Number.isFinite(Number(body.price)) ||
+    Number(body.price) < 0
+  ) {
+    return error("Make, model and a valid price are required.");
   }
 
   if (body.status && !validStatuses.includes(body.status)) {
@@ -134,18 +230,23 @@ async function createVehicle(body, db) {
   }
 
   const id = uid();
+  const code = await nextVehicleCode(db);
 
   await db.prepare(`
-    INSERT INTO vehicles
-    (id,make,model,year,price,condition,body,transmission,
-     fuel,mileage,colour,location,status,description)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    INSERT INTO vehicles (
+      id, vehicle_code, make, model, year, price, currency,
+      condition, body, transmission, fuel, mileage, colour,
+      location, status, description, vin
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).bind(
     id,
+    code,
     String(body.make).slice(0, 100),
     String(body.model).slice(0, 100),
     Number(body.year) || null,
     Number(body.price),
+    String(body.currency || "USD").slice(0, 3),
     body.condition || "Used",
     body.body || "",
     body.transmission || "",
@@ -154,7 +255,8 @@ async function createVehicle(body, db) {
     body.colour || "",
     body.location || "",
     body.status || "Available",
-    body.description || ""
+    body.description || "",
+    body.vin || ""
   ).run();
 
   return json({
@@ -168,46 +270,31 @@ async function handleRequest(request, env) {
   const path = url.pathname;
   const method = request.method;
 
-  // Handle browser preflight requests.
   if (method === "OPTIONS") {
     return new Response(null, { headers: cors });
   }
 
-  // IMPORTANT: SERVE THE WEBSITE BEFORE CHECKING THE DATABASE.
-  // This allows visitors to access public/index.html and admin.html.
-  if (
-    !path.startsWith("/api/") &&
-    !path.startsWith("/images/")
-  ) {
+  if (!path.startsWith("/api/") && !path.startsWith("/images/")) {
     if (!env.ASSETS) {
       return new Response(
-        "Website assets binding ASSETS is missing. Check wrangler.jsonc.",
-        {
-          status: 500,
-          headers: { "Content-Type": "text/plain" }
-        }
+        "Website assets binding ASSETS is missing.",
+        { status: 500 }
       );
     }
 
     return env.ASSETS.fetch(request);
   }
 
-  // Database is required for API requests.
   if (!env.DB) {
     return error("D1 database binding DB is missing.", 500);
   }
 
   await initializeDB(env.DB);
 
-  // ADMIN LOGIN
   if (path === "/api/admin/login" && method === "POST") {
     const body = await request.json();
 
-    if (
-      !env.ADMIN_USERNAME ||
-      !env.ADMIN_PASSWORD ||
-      !env.ADMIN_TOKEN
-    ) {
+    if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD || !env.ADMIN_TOKEN) {
       return error("Admin credentials are not configured.", 500);
     }
 
@@ -225,7 +312,6 @@ async function handleRequest(request, env) {
     });
   }
 
-  // PUBLIC VEHICLE PHOTOGRAPHS
   if (path.startsWith("/images/") && method === "GET") {
     if (!env.IMAGES) {
       return error("Image storage is not configured.", 500);
@@ -236,7 +322,7 @@ async function handleRequest(request, env) {
     try {
       key = decodeURIComponent(path.slice(8));
     } catch {
-      return error("Invalid image address.", 400);
+      return error("Invalid image address.");
     }
 
     const object = await env.IMAGES.get(key);
@@ -254,86 +340,116 @@ async function handleRequest(request, env) {
     return new Response(object.body, { headers });
   }
 
-  // PUBLIC VEHICLE INVENTORY
-  if (path === "/api/homes" || path === "/api/vehicles") {
-    if (method === "GET") {
-      return json({
-        success: true,
-        vehicles: await listVehicles(env.DB)
-      });
-    }
-
-    if (method === "POST") {
-      const denied = requireAdmin(request, env);
-      if (denied) return denied;
-
-      const body = await request.json();
-
-      return createVehicle(body, env.DB);
-    }
-  }
-
-  // PUBLIC SINGLE VEHICLE
   if (
-    (
-      path.startsWith("/api/homes/") ||
-      path.startsWith("/api/vehicles/")
-    ) &&
+    (path === "/api/vehicles" || path === "/api/homes") &&
     method === "GET"
   ) {
-    const id = decodeURIComponent(path.split("/").pop());
-    const vehicle = await getVehicle(env.DB, id);
+    return json({
+      success: true,
+      vehicles: await listVehicles(env.DB)
+    });
+  }
+
+  if (
+    (path.startsWith("/api/vehicles/") ||
+      path.startsWith("/api/homes/")) &&
+    method === "GET"
+  ) {
+    const vehicle = await getVehicle(
+      env.DB,
+      decodeURIComponent(path.split("/").pop())
+    );
 
     if (!vehicle || vehicle.status !== "Available") {
       return error("Vehicle not found.", 404);
     }
 
-    return json({
-      success: true,
-      vehicle
-    });
+    return json({ success: true, vehicle });
   }
 
-  // CUSTOMER ENQUIRY
   if (path === "/api/enquiries" && method === "POST") {
     const body = await request.json();
 
-    if (!body.name || !body.phone) {
-      return error("Name and phone number are required.");
+    if (
+      !body.name ||
+      !body.phone ||
+      !body.address ||
+      !body.city ||
+      !body.destination_country ||
+      !["Full Payment", "Mortgage"].includes(body.payment_method)
+    ) {
+      return error(
+        "Please complete your name, phone, shipping address, destination country and payment preference."
+      );
     }
 
-    const id = "VD-" + new Date().getFullYear() + "-" +
-      crypto.randomUUID().slice(0, 8).toUpperCase();
+    const vehicle = await getVehicle(
+      env.DB,
+      String(body.vehicle_id || "")
+    );
+
+    if (!vehicle || vehicle.status !== "Available") {
+      return error(
+        "The selected vehicle is no longer available. Please choose another vehicle.",
+        409
+      );
+    }
+
+    const reference =
+      `VDM-APP-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
     await env.DB.prepare(`
-      INSERT INTO enquiries
-      (id,name,email,phone,country,vehicle_id,vehicle,message)
-      VALUES (?,?,?,?,?,?,?,?)
+      INSERT INTO enquiries (
+        id, name, email, phone, country, vehicle_id, vehicle,
+        message, address, city, state, postal_code,
+        destination_country, payment_method, vehicle_code,
+        vehicle_year, vehicle_make, vehicle_model, vehicle_price,
+        vehicle_currency, vehicle_condition, vehicle_mileage,
+        vehicle_transmission, vehicle_fuel, vehicle_body, vehicle_colour
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
-      id,
+      reference,
       String(body.name).slice(0, 120),
       String(body.email || "").slice(0, 150),
-      String(body.phone).slice(0, 50),
-      String(body.country || "").slice(0, 100),
-      String(body.vehicle_id || "").slice(0, 100),
-      String(body.vehicle || "").slice(0, 200),
-      String(body.message || "").slice(0, 3000)
+      String(body.phone).slice(0, 60),
+      String(body.destination_country).slice(0, 100),
+      vehicle.id,
+      `${vehicle.year || ""} ${vehicle.make} ${vehicle.model}`.trim(),
+      String(body.message || "").slice(0, 3000),
+      String(body.address).slice(0, 500),
+      String(body.city).slice(0, 120),
+      String(body.state || "").slice(0, 120),
+      String(body.postal_code || "").slice(0, 40),
+      String(body.destination_country).slice(0, 100),
+      body.payment_method,
+      vehicle.vehicle_code,
+      vehicle.year,
+      vehicle.make,
+      vehicle.model,
+      vehicle.price,
+      vehicle.currency,
+      vehicle.condition,
+      vehicle.mileage,
+      vehicle.transmission,
+      vehicle.fuel,
+      vehicle.body,
+      vehicle.colour
     ).run();
 
     return json({
       success: true,
-      reference: id,
-      message: "Your enquiry has been received."
+      reference,
+      message: "Your vehicle application has been received."
     }, 201);
   }
 
-  // ALL ADMIN ROUTES REQUIRE AUTHENTICATION
   if (path.startsWith("/api/admin/")) {
     const denied = requireAdmin(request, env);
+
     if (denied) return denied;
   }
 
-  // ADMIN VEHICLE INVENTORY
   if (path === "/api/admin/vehicles" && method === "GET") {
     return json({
       success: true,
@@ -341,35 +457,30 @@ async function handleRequest(request, env) {
     });
   }
 
-  // ADMIN DASHBOARD STATISTICS
   if (path === "/api/admin/statistics" && method === "GET") {
     const totals = await env.DB.prepare(`
       SELECT
-      COUNT(*) AS total,
-      SUM(CASE WHEN status='Available' THEN 1 ELSE 0 END) AS available,
-      SUM(CASE WHEN status='Sold' THEN 1 ELSE 0 END) AS sold
+        COUNT(*) AS total,
+        SUM(CASE WHEN status='Available' THEN 1 ELSE 0 END) AS available,
+        SUM(CASE WHEN status='Sold' THEN 1 ELSE 0 END) AS sold
       FROM vehicles
     `).first();
 
-    const enquiries = await env.DB.prepare(
+    const apps = await env.DB.prepare(
       "SELECT COUNT(*) AS total FROM enquiries"
     ).first();
 
     return json({
       success: true,
       vehicles: totals,
-      enquiries: enquiries.total
+      enquiries: apps?.total || 0
     });
   }
 
-  // ADD VEHICLE
   if (path === "/api/admin/vehicles" && method === "POST") {
-    const body = await request.json();
-
-    return createVehicle(body, env.DB);
+    return createVehicle(await request.json(), env.DB);
   }
 
-  // UPDATE VEHICLE
   if (
     path.startsWith("/api/admin/vehicles/") &&
     method === "PUT"
@@ -377,13 +488,11 @@ async function handleRequest(request, env) {
     const id = decodeURIComponent(path.split("/").pop());
     const body = await request.json();
 
-    const existing = await env.DB.prepare(
+    const old = await env.DB.prepare(
       "SELECT id FROM vehicles WHERE id=?"
     ).bind(id).first();
 
-    if (!existing) {
-      return error("Vehicle not found.", 404);
-    }
+    if (!old) return error("Vehicle not found.", 404);
 
     if (body.status && !validStatuses.includes(body.status)) {
       return error("Invalid vehicle status.");
@@ -394,9 +503,10 @@ async function handleRequest(request, env) {
     }
 
     const fields = [
-      "make", "model", "year", "price", "condition", "body",
-      "transmission", "fuel", "mileage", "colour", "location",
-      "status", "description"
+      "make", "model", "year", "price", "currency",
+      "condition", "body", "transmission", "fuel",
+      "mileage", "colour", "location", "status",
+      "description", "vin"
     ];
 
     const values = fields.map(field =>
@@ -405,20 +515,22 @@ async function handleRequest(request, env) {
 
     await env.DB.prepare(`
       UPDATE vehicles SET
-      make=COALESCE(?,make),
-      model=COALESCE(?,model),
-      year=COALESCE(?,year),
-      price=COALESCE(?,price),
-      condition=COALESCE(?,condition),
-      body=COALESCE(?,body),
-      transmission=COALESCE(?,transmission),
-      fuel=COALESCE(?,fuel),
-      mileage=COALESCE(?,mileage),
-      colour=COALESCE(?,colour),
-      location=COALESCE(?,location),
-      status=COALESCE(?,status),
-      description=COALESCE(?,description),
-      updated_at=CURRENT_TIMESTAMP
+        make=COALESCE(?,make),
+        model=COALESCE(?,model),
+        year=COALESCE(?,year),
+        price=COALESCE(?,price),
+        currency=COALESCE(?,currency),
+        condition=COALESCE(?,condition),
+        body=COALESCE(?,body),
+        transmission=COALESCE(?,transmission),
+        fuel=COALESCE(?,fuel),
+        mileage=COALESCE(?,mileage),
+        colour=COALESCE(?,colour),
+        location=COALESCE(?,location),
+        status=COALESCE(?,status),
+        description=COALESCE(?,description),
+        vin=COALESCE(?,vin),
+        updated_at=CURRENT_TIMESTAMP
       WHERE id=?
     `).bind(...values, id).run();
 
@@ -428,20 +540,19 @@ async function handleRequest(request, env) {
     });
   }
 
-  // DELETE VEHICLE
   if (
     path.startsWith("/api/admin/vehicles/") &&
     method === "DELETE"
   ) {
     const id = decodeURIComponent(path.split("/").pop());
 
-    if (env.IMAGES) {
-      const images = await env.DB.prepare(
-        "SELECT image_key FROM vehicle_images WHERE vehicle_id=?"
-      ).bind(id).all();
+    const images = await env.DB.prepare(
+      "SELECT image_key FROM vehicle_images WHERE vehicle_id=?"
+    ).bind(id).all();
 
-      for (const image of images.results || []) {
-        await env.IMAGES.delete(image.image_key);
+    if (env.IMAGES) {
+      for (const item of images.results || []) {
+        await env.IMAGES.delete(item.image_key);
       }
     }
 
@@ -459,7 +570,6 @@ async function handleRequest(request, env) {
     });
   }
 
-  // UPLOAD VEHICLE PHOTOS
   if (
     path.match(/^\/api\/admin\/vehicles\/[^/]+\/images$/) &&
     method === "POST"
@@ -474,14 +584,12 @@ async function handleRequest(request, env) {
       "SELECT id FROM vehicles WHERE id=?"
     ).bind(id).first();
 
-    if (!vehicle) {
-      return error("Vehicle not found.", 404);
-    }
+    if (!vehicle) return error("Vehicle not found.", 404);
 
     const form = await request.formData();
 
     const files = form.getAll("photos").filter(
-      x => x instanceof File
+      item => item instanceof File
     );
 
     if (!files.length || files.length > 8) {
@@ -500,10 +608,10 @@ async function handleRequest(request, env) {
     const saved = [];
 
     for (const file of files) {
-      const extension = file.type.split("/")[1]
+      const ext = (file.type.split("/")[1] || "jpg")
         .replace(/[^a-z0-9]/gi, "");
 
-      const key = id + "/" + uid() + "." + extension;
+      const key = id + "/" + uid() + "." + ext;
 
       await env.IMAGES.put(key, file.stream(), {
         httpMetadata: {
@@ -514,8 +622,8 @@ async function handleRequest(request, env) {
       const imageId = uid();
 
       await env.DB.prepare(`
-        INSERT INTO vehicle_images (id,vehicle_id,image_key)
-        VALUES (?,?,?)
+        INSERT INTO vehicle_images (id, vehicle_id, image_key)
+        VALUES (?, ?, ?)
       `).bind(imageId, id, key).run();
 
       saved.push({
@@ -530,11 +638,10 @@ async function handleRequest(request, env) {
     }, 201);
   }
 
-  // ADMIN ENQUIRIES
   if (path === "/api/admin/enquiries" && method === "GET") {
-    const result = await env.DB.prepare(
-      "SELECT * FROM enquiries ORDER BY created_at DESC"
-    ).all();
+    const result = await env.DB.prepare(`
+      SELECT * FROM enquiries ORDER BY created_at DESC
+    `).all();
 
     return json({
       success: true,
@@ -542,7 +649,6 @@ async function handleRequest(request, env) {
     });
   }
 
-  // UPDATE ENQUIRY STATUS
   if (
     path.startsWith("/api/admin/enquiries/") &&
     method === "PATCH"
@@ -550,10 +656,8 @@ async function handleRequest(request, env) {
     const id = decodeURIComponent(path.split("/").pop());
     const body = await request.json();
 
-    const allowed = ["New", "Contacted", "Completed"];
-
-    if (!allowed.includes(body.status)) {
-      return error("Invalid enquiry status.");
+    if (!enquiryStatuses.includes(body.status)) {
+      return error("Invalid application status.");
     }
 
     await env.DB.prepare(
@@ -562,7 +666,7 @@ async function handleRequest(request, env) {
 
     return json({
       success: true,
-      message: "Enquiry updated."
+      message: "Application updated."
     });
   }
 
